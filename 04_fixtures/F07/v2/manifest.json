@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "ConsentReplay Fixture F07",
+  "version": "2.0.0",
+  "description": "T003 fixture F07 V2 — Consent key removed on update (UNKNOWN).",
+  "update_url": "http://127.0.0.1:8901/update.xml",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxichhc2oDbIbSpv39rGSWBwZ3KqFD/J0RGKWbG/tr31NP+2ecSCRz/Ec199Tcx/jq10cT2nX0XjB5X3G/c0OszXosp6M2AXEeMvMq0bswkxrqvsQ62tmQKCRLBmQqNqs5QlX7XAClJi/RXiMw3ocGZ8XEMEhec0137toPAXV9NpM+hoQmgTO2M0IOqDKfyYi/sK9Ck3v8OKEulocjAXWxkbA5tgRvjswC4nMwv2Y8VEq6SA7LClhodPQCkNEyloDjV4YpY5MyOU6/g2uoE/BUwDfCptIHEmgYYzbtKt0K4yfgI1WHbxI/xg9DB+dx+WyicgTgseb7IU5CKGxka+MVwIDAQAB",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "sw.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://127.0.0.1:8901/mock-ai.html*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "externally_connectable": {
+    "matches": [
+      "http://127.0.0.1:8901/*"
+    ]
+  }
+}

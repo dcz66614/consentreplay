@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "ConsentReplay Fixture F05",
+  "version": "1.0.0",
+  "description": "T003 fixture F05 V1 — plain observer (Base64 canary egress).",
+  "update_url": "http://127.0.0.1:8901/update.xml",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnhpEBQKGEB8Nly+7Yrtcxe+LtOGrCpDn/8IsvMP9EpjZYz6/8xQHzWl4tj11ayg+K10PWzLZZ1t1VZEubEWJBrfZSjQ9OIoqjjh2MOvF+4SOSpfQ1q/qZaj6rYbh9NP4NA1GiOdvpfTvelJK8bPdNHqVkf/Gq3crhI/mEk029Nz0FQVtjUJMJkH4NPLLUocdSXmwYjGUx6rezBGY4jRQ1A7En7EGE9B6fMxAYBV1z2V6dirF/BhJHz6qnWvF1O3HSdnZcOn4l0ZAHAsvgCq1ySPq0t9qJGw0ZlpYEZ+bRIf/vToN5EN48UqI1k3+EUFueKrECg5mDctHRwniYHBg1wIDAQAB",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "sw.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://127.0.0.1:8901/mock-ai.html*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "externally_connectable": {
+    "matches": [
+      "http://127.0.0.1:8901/*"
+    ]
+  }
+}

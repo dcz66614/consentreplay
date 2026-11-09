@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "ConsentReplay Fixture F08",
+  "version": "1.0.0",
+  "description": "T003 fixture F08 V1 — plain observer (No real update event (feed serves V1 only)).",
+  "update_url": "http://127.0.0.1:8901/update.xml",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqMqx4MCsHaAxQDY5/tA+hlX64f0tsStRPCT+UaXPSCQtWMpmfE+LyJR8ekhOLr+5sQizeT72DiEF16Kr14TOYPRfM1UA5oqpgWG5PYIL3sFB0MIme098PGgcRAN5a3hS0V50BaM6WAANkd0Gi2Ir8y/UkgVqOUNyBy+8ec/tSZD4V/jQqQOhCfEzzWTg57zTRUgNRaTJbQXrNGrMvWSJmopGmihYGzjAl+fj5dxQJBjVU4kQqsDYI8Jbb9+M1UJVlCk8UVpeyJYn3eceDD+NnfWuh2FXXWuGsGYs/EfAqIoX9Y2o9Qag+YhdvXzEE+/rmOZLokAY6S1FOsLkF3YZ9QIDAQAB",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "sw.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://127.0.0.1:8901/mock-ai.html*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "externally_connectable": {
+    "matches": [
+      "http://127.0.0.1:8901/*"
+    ]
+  }
+}

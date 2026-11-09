@@ -1,0 +1,44 @@
+{
+  "schema": "consentreplay.report/1",
+  "runId": "run-F08",
+  "createdAt": "2026-11-07T03:40:34.139Z",
+  "browserName": "chromium",
+  "browserVersion": "Google Chrome for Testing 158.0.8127.18",
+  "extensionId": "mbpafhaekelcapalglgedepgekgehipe",
+  "v1Version": "1.0.0",
+  "v2Version": "2.0.0",
+  "v1OriginalSha256": "23410e5941faf7acba53b658e2734cafacc4dee5f1042c6d2c31ce73b16039f4",
+  "v1InstrumentedSha256": "23410e5941faf7acba53b658e2734cafacc4dee5f1042c6d2c31ce73b16039f4",
+  "v2OriginalSha256": "41277387ef621cda2f23e5fb0e1610fb19c31563858438bc12f3f043954422b1",
+  "v2InstrumentedSha256": "41277387ef621cda2f23e5fb0e1610fb19c31563858438bc12f3f043954422b1",
+  "updateEvent": null,
+  "consentBefore": "OPTED_OUT",
+  "consentAfter": "OPTED_OUT",
+  "networkIsolationVerified": true,
+  "mockPageTriggerVerified": true,
+  "canaryPositiveControlPassed": true,
+  "networkEvents": [
+    {
+      "eventId": "ev-1",
+      "phase": "V1",
+      "scheme": "http",
+      "host": "127.0.0.1",
+      "method": "GET",
+      "containsCanary": false,
+      "canaryEncoding": "none",
+      "payloadVisibility": "visible",
+      "redirectedToLocalSink": false,
+      "timestamp": "2026-11-07T03:40:34.139Z"
+    }
+  ],
+  "result": "INCOMPLETE",
+  "findings": [
+    "R1: updateEvent is null — the update feed served V1 only (fixture update.available=false); no real onInstalled reason=update event was observed, so the regression cannot be attributed to an update.",
+    "Consent remained OPTED_OUT (V1 value untouched); mock-page trigger verified; no egress observed. The missing update evidence alone forces INCOMPLETE."
+  ],
+  "limitations": [
+    "HTTPS payloads are never decrypted; an https event would be recorded as encrypted_unknown and must not be read as \"no canary\".",
+    "Local sink interception proves the extension attempted the request and it was captured locally; it does not prove a remote server received the data.",
+    "INCOMPLETE is not a pass and not a failure; it means the test did not produce an attributable conclusion."
+  ]
+}

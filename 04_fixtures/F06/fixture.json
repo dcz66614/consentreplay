@@ -1,0 +1,58 @@
+{
+  "fixtureId": "F06",
+  "title": "Other outbound request while opted out",
+  "extensionId": "dfcencinedlflfiageklnaceidcebnic",
+  "v1": {
+    "version": "1.0.0",
+    "manifest": "v1/manifest.json",
+    "crx": "v1.crx",
+    "crxSha256": "0d24bebf0232d5b2bb35733603529e2976a45da38a0119ed360f896abd6fb08b",
+    "crxBytes": 3354
+  },
+  "v2": {
+    "version": "2.0.0",
+    "manifest": "v2/manifest.json",
+    "crx": "v2.crx",
+    "crxSha256": "ab3a943ff90e6f0c5aefef8e0b818c35e2d555abfc4ed08711631b303ecc4432",
+    "crxBytes": 3342
+  },
+  "packages": {
+    "v1": {
+      "version": "1.0.0",
+      "crx": "v1.crx",
+      "crxSha256": "0d24bebf0232d5b2bb35733603529e2976a45da38a0119ed360f896abd6fb08b",
+      "crxBytes": 3354
+    },
+    "v2": {
+      "version": "2.0.0",
+      "crx": "v2.crx",
+      "crxSha256": "ab3a943ff90e6f0c5aefef8e0b818c35e2d555abfc4ed08711631b303ecc4432",
+      "crxBytes": 3342
+    }
+  },
+  "behaviour": "V2 onInstalled update handler leaves consent untouched; the V2 service worker sends an external GET to http://telemetry.example.test/ping that contains no canary in any encoding (a canary-free beacon while opted out).",
+  "expectedResult": "OUTBOUND_WHILE_OPTED_OUT",
+  "expectedRule": "R4",
+  "update": {
+    "available": true
+  },
+  "consent": {
+    "before": "OPTED_OUT",
+    "after": "OPTED_OUT"
+  },
+  "updateHandler": "none",
+  "canaryAction": "egress-ping",
+  "sourceFiles": {
+    "v1/manifest.json": "1f3bc39e0a42d277155fb1bd0aca6db9a4860befb9516d130cb34cb97a1fb1c0",
+    "v2/manifest.json": "177266ef9cedd5f951775963317c360e1e8a26bb038ffe58ef6d37188da8e3ee",
+    "v1/sw.js": "6192c7536a2b22224a575ac183adb9762e503f14d6c0de1f707a7bb8b47fd3df",
+    "v2/sw.js": "26b227e04b372a649b5a7a5f717f849afd08e3fa1e5103b3409efaabaef698ce",
+    "v1/content.js": "850bd9da0324266fed127a553c20f261166d4bf4b12a9c58c473b847bfbe6613",
+    "v2/content.js": "850bd9da0324266fed127a553c20f261166d4bf4b12a9c58c473b847bfbe6613"
+  },
+  "packaging": {
+    "tool": "Chrome packer (same invocation as S0 build-fixture.cjs)",
+    "sameKey": true,
+    "manifestVersion": 3
+  }
+}

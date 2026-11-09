@@ -1,0 +1,35 @@
+{
+  "$comment": "派生规则（冻结，见 RESULT_CLASSIFICATION.md §2）：storage.local[key] 严格等于 optedOutValue → OPTED_OUT；key 存在且值可读但不等于 optedOutValue → OPTED_IN；key 缺失、读取抛错、值类型不在 boolean|string|number 之列 → UNKNOWN。UNKNOWN 是终态，不得在后续任何环节被改写为 OPTED_OUT 或 OPTED_IN。",
+  "$id": "https://consentreplay.local/schemas/consent-probe.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "P015 ConsentReplay — 同意状态探针配置。MVP 只支持一个 chrome.storage.local key（IMPLEMENTATION_PLAN §4.1、PROJECT_BOOK §9.2）。探针只描述“读哪一个 key、把什么值当作拒绝”，不描述如何设置；opt-out 值的写入由 runner 在扩展 service worker 上下文执行。读取失败、key 缺失或值无法解释时，派生出的同意状态必须是 UNKNOWN，绝不得默认为 OPTED_OUT 或 OPTED_IN。",
+  "properties": {
+    "area": {
+      "const": "local",
+      "description": "只支持 chrome.storage.local。sync / session / managed 均不在 MVP 范围内；出现其他值即 schema 校验失败。",
+      "type": "string"
+    },
+    "key": {
+      "description": "被探测的 storage key，例如 telemetryEnabled。空字符串不合法；MVP 只支持一个 key，不支持多 key 或通配符。",
+      "maxLength": 256,
+      "minLength": 1,
+      "type": "string"
+    },
+    "optedOutValue": {
+      "description": "被当作“用户已拒绝”的值。类型不限（boolean | string | number），因为不同扩展用不同类型表示拒绝；比较时必须严格相等（===），不得做真值/ falsy 宽松比较。读到的值与此值严格相等 → OPTED_OUT；读到的值是另一个可解释的值 → OPTED_IN；读不到、key 缺失或值无法解释 → UNKNOWN。",
+      "type": [
+        "boolean",
+        "string",
+        "number"
+      ]
+    }
+  },
+  "required": [
+    "area",
+    "key",
+    "optedOutValue"
+  ],
+  "title": "ConsentProbe",
+  "type": "object"
+}

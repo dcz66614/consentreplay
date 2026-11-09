@@ -1,0 +1,65 @@
+[
+  {
+    "id": "F01",
+    "file": "F01.json",
+    "result": "PASS_SCENARIO",
+    "synthetic": false,
+    "description": "正确保留拒绝状态，且扩展在 V2 阶段有可观测活跃度"
+  },
+  {
+    "id": "F02",
+    "file": "F02.json",
+    "result": "OPT_OUT_RESET",
+    "synthetic": false,
+    "description": "更新重置了拒绝选择"
+  },
+  {
+    "id": "F03",
+    "file": "F03.json",
+    "result": "CANARY_EGRESS",
+    "synthetic": false,
+    "description": "raw 编码 canary 外发"
+  },
+  {
+    "id": "F04",
+    "file": "F04.json",
+    "result": "CANARY_EGRESS",
+    "synthetic": false,
+    "description": "URL 编码 canary 外发"
+  },
+  {
+    "id": "F05",
+    "file": "F05.json",
+    "result": "CANARY_EGRESS",
+    "synthetic": false,
+    "description": "Base64 编码 canary 外发"
+  },
+  {
+    "id": "F06",
+    "file": "F06.json",
+    "result": "OUTBOUND_WHILE_OPTED_OUT",
+    "synthetic": false,
+    "description": "拒绝状态下有其他外部请求（无可见 canary）"
+  },
+  {
+    "id": "F07",
+    "file": "F07.json",
+    "result": "INCOMPLETE",
+    "synthetic": false,
+    "description": "更新后 consent 读不到（UNKNOWN）"
+  },
+  {
+    "id": "F08",
+    "file": "F08.json",
+    "result": "INCOMPLETE",
+    "synthetic": false,
+    "description": "不是真实更新（无 reason=update 事件）"
+  },
+  {
+    "id": "SYN-NO-EGRESS",
+    "file": "SYN-NO-EGRESS.json",
+    "result": "NO_EGRESS_OBSERVED",
+    "synthetic": true,
+    "description": "合成样例（非 frozen golden）：证据完整、无外发，但扩展在 V2 阶段无可观测活跃度"
+  }
+]

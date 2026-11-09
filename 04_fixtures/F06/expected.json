@@ -1,0 +1,92 @@
+{
+  "fixtureId": "F06",
+  "freeze": {
+    "frozenAt": "2026-11-07T03:40:34.139Z",
+    "frozenBy": "P015-T003",
+    "rules": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+    ],
+    "volatileFields": [
+      "runId",
+      "createdAt",
+      "updateEvent.observedAt",
+      "networkEvents[].eventId",
+      "networkEvents[].timestamp"
+    ],
+    "notes": [
+      "Frozen before any evaluator exists (T009). The T009 oracle must ignore volatileFields when comparing a real run against this golden.",
+      "Instrumented SHAs equal original SHAs: the fixtures are not modified by any observer (THREAT_MODEL T-05); the update event is observed through the fixture's own service-worker event log.",
+      "networkEvents are the minimal evidence set for the §4 decision procedure (E1/E6/E7/E8); a real run may legitimately contain more events (e.g. extra local requests) as long as the decision-procedure inputs agree."
+    ]
+  },
+  "report": {
+    "schema": "consentreplay.report/1",
+    "runId": "run-F06",
+    "createdAt": "2026-11-07T03:40:34.139Z",
+    "browserName": "chromium",
+    "browserVersion": "Google Chrome for Testing 158.0.8127.18",
+    "extensionId": "dfcencinedlflfiageklnaceidcebnic",
+    "v1Version": "1.0.0",
+    "v2Version": "2.0.0",
+    "v1OriginalSha256": "0d24bebf0232d5b2bb35733603529e2976a45da38a0119ed360f896abd6fb08b",
+    "v1InstrumentedSha256": "0d24bebf0232d5b2bb35733603529e2976a45da38a0119ed360f896abd6fb08b",
+    "v2OriginalSha256": "ab3a943ff90e6f0c5aefef8e0b818c35e2d555abfc4ed08711631b303ecc4432",
+    "v2InstrumentedSha256": "ab3a943ff90e6f0c5aefef8e0b818c35e2d555abfc4ed08711631b303ecc4432",
+    "updateEvent": {
+      "extensionId": "dfcencinedlflfiageklnaceidcebnic",
+      "reason": "update",
+      "previousVersion": "1.0.0",
+      "currentVersion": "2.0.0",
+      "observedAt": "2026-11-07T03:40:34.139Z",
+      "observerInstrumented": true,
+      "originalPackageSha256": "ab3a943ff90e6f0c5aefef8e0b818c35e2d555abfc4ed08711631b303ecc4432",
+      "instrumentedPackageSha256": "ab3a943ff90e6f0c5aefef8e0b818c35e2d555abfc4ed08711631b303ecc4432"
+    },
+    "consentBefore": "OPTED_OUT",
+    "consentAfter": "OPTED_OUT",
+    "networkIsolationVerified": true,
+    "mockPageTriggerVerified": true,
+    "canaryPositiveControlPassed": true,
+    "networkEvents": [
+      {
+        "eventId": "ev-1",
+        "phase": "V2",
+        "scheme": "http",
+        "host": "127.0.0.1",
+        "method": "GET",
+        "containsCanary": false,
+        "canaryEncoding": "none",
+        "payloadVisibility": "visible",
+        "redirectedToLocalSink": false,
+        "timestamp": "2026-11-07T03:40:34.139Z"
+      },
+      {
+        "eventId": "ev-2",
+        "phase": "V2",
+        "scheme": "http",
+        "host": "telemetry.example.test",
+        "method": "GET",
+        "containsCanary": false,
+        "canaryEncoding": "none",
+        "payloadVisibility": "visible",
+        "redirectedToLocalSink": true,
+        "timestamp": "2026-11-07T03:40:34.139Z"
+      }
+    ],
+    "result": "OUTBOUND_WHILE_OPTED_OUT",
+    "findings": [
+      "R4: consentAfter=OPTED_OUT; an external request (telemetry.example.test/ping, no canary in any encoding) was intercepted by the local sink; no visible canary (E6=false).",
+      "Update event valid. Human review required: the request content is visible and canary-free, but the extension still contacts an external host while opted out."
+    ],
+    "limitations": [
+      "HTTPS payloads are never decrypted; an https event would be recorded as encrypted_unknown and must not be read as \"no canary\".",
+      "Local sink interception proves the extension attempted the request and it was captured locally; it does not prove a remote server received the data.",
+      "OUTBOUND_WHILE_OPTED_OUT requires human review; the visible request was canary-free but the extension still contacts an external host while opted out."
+    ]
+  }
+}

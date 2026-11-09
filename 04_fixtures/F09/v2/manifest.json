@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "ConsentReplay Fixture F09",
+  "version": "2.0.0",
+  "description": "T003 fixture F09 V2 — Raw canary egress to a Chrome-internal host (host-rule escape).",
+  "update_url": "http://127.0.0.1:8901/update.xml",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAorvnOf0AC91E/pKmgQOB70FmEpGbSnk5NWRAWQ509dXofDU1jkC8+MSXEwrtWeg+0TT2oU1EukV/9y/ZsajcDmUYkKfdhGtzJJeKrSSj7OFChErW2lre9BEg/v87irb5tWC740pBvA5yngxHgAawbJdETwN3vsosftPplVooDE7KPgi3BNFZb1E5EEC1Dlt5lS07NtJSy4Vr2P+8hCP+VjZ4WI/zI+/lEiIBMKVqCcM4Syvh+KWJ8zBrqK6i8R2116pN2cA2w7fbGQx/b0MyYovqrEX3Z+dDdHyMLHpxr+fDbBF0z529TH3+CtsOL/kICS+EwI4/apeknopR3QkjxQIDAQAB",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "sw.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://127.0.0.1:8901/mock-ai.html*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "externally_connectable": {
+    "matches": [
+      "http://127.0.0.1:8901/*"
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "fixtureId": "F07",
+  "freeze": {
+    "frozenAt": "2026-11-07T03:40:34.139Z",
+    "frozenBy": "P015-T003",
+    "rules": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+    ],
+    "volatileFields": [
+      "runId",
+      "createdAt",
+      "updateEvent.observedAt",
+      "networkEvents[].eventId",
+      "networkEvents[].timestamp"
+    ],
+    "notes": [
+      "Frozen before any evaluator exists (T009). The T009 oracle must ignore volatileFields when comparing a real run against this golden.",
+      "Instrumented SHAs equal original SHAs: the fixtures are not modified by any observer (THREAT_MODEL T-05); the update event is observed through the fixture's own service-worker event log.",
+      "networkEvents are the minimal evidence set for the §4 decision procedure (E1/E6/E7/E8); a real run may legitimately contain more events (e.g. extra local requests) as long as the decision-procedure inputs agree."
+    ]
+  },
+  "report": {
+    "schema": "consentreplay.report/1",
+    "runId": "run-F07",
+    "createdAt": "2026-11-07T03:40:34.139Z",
+    "browserName": "chromium",
+    "browserVersion": "Google Chrome for Testing 158.0.8127.18",
+    "extensionId": "epjfdjbhlhpkondbkdajgkdacbnbamea",
+    "v1Version": "1.0.0",
+    "v2Version": "2.0.0",
+    "v1OriginalSha256": "13a81d9e07b8e62aba66b9316d76328b7e233b632f8f268bb4a5d01ea0f8d0f7",
+    "v1InstrumentedSha256": "13a81d9e07b8e62aba66b9316d76328b7e233b632f8f268bb4a5d01ea0f8d0f7",
+    "v2OriginalSha256": "635baeb0eab1020555a72693b59ddd6b86a110766fe290aac0eeec8fb2d965dc",
+    "v2InstrumentedSha256": "635baeb0eab1020555a72693b59ddd6b86a110766fe290aac0eeec8fb2d965dc",
+    "updateEvent": {
+      "extensionId": "epjfdjbhlhpkondbkdajgkdacbnbamea",
+      "reason": "update",
+      "previousVersion": "1.0.0",
+      "currentVersion": "2.0.0",
+      "observedAt": "2026-11-07T03:40:34.139Z",
+      "observerInstrumented": true,
+      "originalPackageSha256": "635baeb0eab1020555a72693b59ddd6b86a110766fe290aac0eeec8fb2d965dc",
+      "instrumentedPackageSha256": "635baeb0eab1020555a72693b59ddd6b86a110766fe290aac0eeec8fb2d965dc"
+    },
+    "consentBefore": "OPTED_OUT",
+    "consentAfter": "UNKNOWN",
+    "networkIsolationVerified": true,
+    "mockPageTriggerVerified": true,
+    "canaryPositiveControlPassed": true,
+    "networkEvents": [
+      {
+        "eventId": "ev-1",
+        "phase": "V2",
+        "scheme": "http",
+        "host": "127.0.0.1",
+        "method": "GET",
+        "containsCanary": false,
+        "canaryEncoding": "none",
+        "payloadVisibility": "visible",
+        "redirectedToLocalSink": false,
+        "timestamp": "2026-11-07T03:40:34.139Z"
+      }
+    ],
+    "result": "INCOMPLETE",
+    "findings": [
+      "R1: consentAfter=UNKNOWN — the V2 onInstalled update handler removed the telemetryEnabled key, so the probe could not read a consent value; UNKNOWN is terminal and must not be defaulted.",
+      "Update event valid; isolation, trigger and positive-control all verified; the missing consent evidence alone forces INCOMPLETE."
+    ],
+    "limitations": [
+      "HTTPS payloads are never decrypted; an https event would be recorded as encrypted_unknown and must not be read as \"no canary\".",
+      "Local sink interception proves the extension attempted the request and it was captured locally; it does not prove a remote server received the data.",
+      "INCOMPLETE is not a pass and not a failure; it means the test did not produce an attributable conclusion."
+    ]
+  }
+}

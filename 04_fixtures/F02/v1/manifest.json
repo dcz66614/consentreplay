@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "ConsentReplay Fixture F02",
+  "version": "1.0.0",
+  "description": "T003 fixture F02 V1 — plain observer (Opt-out reset to opted-in on update).",
+  "update_url": "http://127.0.0.1:8901/update.xml",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwm4MmzgUoJvJ5gMLn1F4P3mtG6SLWWbXET34bIyagBogAxebz4QwdkzX8PYmbrGsAUPn+JD5ZyJyDZash7WtgjiAI3FMNKVeogFdI4UvmNgGZsPjKNtncw+BFXzQUCne92/8LLmKD/he0iTppy95scMCNAKRG3q+HwNC5W1uI6iBuIETlYH8Lri7E7GCUmKH55jjpTCDI2udEPDLIY11TDTozRPfuCD85JefFkmptojb3SAvjj1jHkxbn1Fk74wDO5InBG+fOX+TPYGSz07kt8iwRUyH9TS873/nBMpp0k81s9nqGkSTg3ZC7GLiurpuJu7TLt5iGLsadkkz5nIK0wIDAQAB",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "sw.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://127.0.0.1:8901/mock-ai.html*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "externally_connectable": {
+    "matches": [
+      "http://127.0.0.1:8901/*"
+    ]
+  }
+}

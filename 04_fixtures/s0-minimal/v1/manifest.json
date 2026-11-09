@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "ConsentReplay S0 Fixture",
+  "version": "1.0.0",
+  "description": "Synthetic MV3 fixture for P015 S0 feasibility proof only.",
+  "update_url": "http://127.0.0.1:8901/update.xml",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApJMKdsB9SCu/jVN6OSMG+3UpY29ToMA++80poOp7urapdrEg+oGoGnYPBa/I5W1svxzDm8KH16g4qXYhSnpmsbe5tT8+n6ay4a+sWI/LeLw/dCnQg3fLSv1RfM+OEAK3tNDuIUC84xcxl0gSsLzHuH+p2PQGkPDR54FaqgKdtOWaKtUZAkcZmBxVXhI/CCsS6rmQAGWEyRs+rqkssWYEL4ZhtqAUJPAzDj9cm+R/6/fL98Wsd7OSUHqCk96S0nPZJqRoUxU0rp90NhYsayDOTgZWdN15F8lq17jR65NK+JrMjlPOdu/TFTMsUTU+NyDaL+KOEUgZHAwW74amoqj+dQIDAQAB",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "sw.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://127.0.0.1:8901/mock-ai.html*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "externally_connectable": {
+    "matches": [
+      "http://127.0.0.1/*"
+    ]
+  }
+}

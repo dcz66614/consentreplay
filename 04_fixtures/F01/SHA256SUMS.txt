@@ -1,0 +1,2 @@
+3b81c2c6baf96df1bdeff78ad361c7f03d98fdfe5b2effd72f6edcbe8ebc9c42  v1.crx
+dded711899dc098ae11d9b5b52d0b71f39859d9708160edddb778cce561bb88a  v2.crx

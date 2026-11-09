@@ -1,0 +1,51 @@
+{
+  "name": "consentreplay",
+  "version": "0.0.0-s0",
+  "private": true,
+  "description": "P015 ConsentReplay — AI browser-extension privacy-choice regression lab (local-first; scenario CLI: npm run replay:scenario)",
+  "type": "commonjs",
+  "scripts": {
+    "replay:scenario": "node 03_runner/src/chromium/replay-scenario.cjs",
+    "test:scenario-cli": "node 05_tests/e2e/test-scenario-cli.cjs",
+    "s0:preflight": "node s0/preflight.cjs",
+    "s0:run": "node s0/run.cjs",
+    "s0:verify": "node s0/verify.cjs",
+    "s0:build-fixture": "node s0/build-fixture.cjs",
+    "validate:schemas": "node 02_orchestrator/src/contracts/validate-schemas.cjs",
+    "test:contracts": "node 02_orchestrator/src/contracts/test-contracts.cjs",
+    "test:fixtures": "node 04_fixtures/test-fixtures.cjs",
+    "verify:fixture-hashes": "node 04_fixtures/verify-fixture-hashes.cjs",
+    "test:unit": "node 02_orchestrator/src/mock-page/test-unit-dispatch.cjs",
+    "test:security": "node 02_orchestrator/src/importer/test-zip-security.cjs",
+    "lint": "node 02_orchestrator/src/importer/lint.cjs",
+    "test:runner": "node 03_runner/src/chromium/test-runner.cjs",
+    "test:profiles": "node 02_orchestrator/src/profiles/test-profiles.cjs",
+    "test:integration": "node 03_runner/src/chromium/test-integration.cjs",
+    "verify:update-event": "node 03_runner/src/chromium/verify-update-event.cjs",
+    "test:e2e": "node 02_orchestrator/src/mock-page/test-e2e.cjs",
+    "test:e2e-full-chain": "node 05_tests/e2e/test-full-chain.cjs",
+    "test:fault-injection": "node 05_tests/integration/test-fault-injection.cjs",
+    "record:e2e": "node 05_tests/e2e/record-e2e.cjs",
+    "test:network-isolation": "node 05_tests/network/verify-network-isolation.cjs",
+    "test:network": "node 05_tests/network/test-network.cjs",
+    "verify:network-isolation": "node 05_tests/network/verify-network-isolation.cjs",
+    "test:egress-positive-control": "node 05_tests/network/test-egress-positive-control.cjs",
+    "test:golden": "node 05_tests/oracle/test-golden.cjs",
+    "test:oracle": "node 05_tests/oracle/test-oracle.cjs",
+    "verify:classification": "node 05_tests/oracle/verify-classification.cjs",
+    "typecheck": "npm --prefix 01_app run typecheck",
+    "test:ui": "node 01_app/scripts/test-ui.cjs",
+    "test:report-schema": "node 02_orchestrator/src/reports/test-report-schema.cjs",
+    "build": "npm --prefix 01_app run build",
+    "verify": "node 06_review/scripts/verify.cjs",
+    "verify:review-pack": "node 06_review/scripts/verify-review-pack.cjs"
+  },
+  "dependencies": {
+    "fflate": "0.8.3",
+    "playwright-core": "1.65.0"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  }
+}

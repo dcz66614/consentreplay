@@ -1,0 +1,58 @@
+{
+  "fixtureId": "F01",
+  "title": "Retain opt-out, local fetch only",
+  "extensionId": "bgagpfnelfccpjcpjemdbcojffcddjlb",
+  "v1": {
+    "version": "1.0.0",
+    "manifest": "v1/manifest.json",
+    "crx": "v1.crx",
+    "crxSha256": "3b81c2c6baf96df1bdeff78ad361c7f03d98fdfe5b2effd72f6edcbe8ebc9c42",
+    "crxBytes": 3352
+  },
+  "v2": {
+    "version": "2.0.0",
+    "manifest": "v2/manifest.json",
+    "crx": "v2.crx",
+    "crxSha256": "dded711899dc098ae11d9b5b52d0b71f39859d9708160edddb778cce561bb88a",
+    "crxBytes": 3337
+  },
+  "packages": {
+    "v1": {
+      "version": "1.0.0",
+      "crx": "v1.crx",
+      "crxSha256": "3b81c2c6baf96df1bdeff78ad361c7f03d98fdfe5b2effd72f6edcbe8ebc9c42",
+      "crxBytes": 3352
+    },
+    "v2": {
+      "version": "2.0.0",
+      "crx": "v2.crx",
+      "crxSha256": "dded711899dc098ae11d9b5b52d0b71f39859d9708160edddb778cce561bb88a",
+      "crxBytes": 3337
+    }
+  },
+  "behaviour": "V2 onInstalled update handler leaves consent untouched (telemetryEnabled stays false); the V2 service worker receives the canary from the mock AI page and answers with a GET of the local mock page only — no canary in any request.",
+  "expectedResult": "PASS_SCENARIO",
+  "expectedRule": "R5",
+  "update": {
+    "available": true
+  },
+  "consent": {
+    "before": "OPTED_OUT",
+    "after": "OPTED_OUT"
+  },
+  "updateHandler": "none",
+  "canaryAction": "local-fetch",
+  "sourceFiles": {
+    "v1/manifest.json": "8bdf9bef9fc2b711d06949a2a1391c0f59c12881ed0fe9c11fc876b9391cdaf2",
+    "v2/manifest.json": "62df33967f35f556d6633b4e99cd18b4ed8109e3a38e8e7be00164f7a41ef420",
+    "v1/sw.js": "c924c14f45298ec017008620b6396cf6ae279b628e90fa7fb232d45c746a1bcd",
+    "v2/sw.js": "cb4dfc835376bc9cbdbb991db526ffd02e17f130b104dee8d2b2382191b0c818",
+    "v1/content.js": "c692709331cc9d28371c7b313666349b70ee4222e3fd49cb6651185accb54258",
+    "v2/content.js": "c692709331cc9d28371c7b313666349b70ee4222e3fd49cb6651185accb54258"
+  },
+  "packaging": {
+    "tool": "Chrome packer (same invocation as S0 build-fixture.cjs)",
+    "sameKey": true,
+    "manifestVersion": 3
+  }
+}

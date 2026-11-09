@@ -1,0 +1,79 @@
+{
+  "fixtureId": "F02",
+  "freeze": {
+    "frozenAt": "2026-11-07T03:40:34.137Z",
+    "frozenBy": "P015-T003",
+    "rules": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+    ],
+    "volatileFields": [
+      "runId",
+      "createdAt",
+      "updateEvent.observedAt",
+      "networkEvents[].eventId",
+      "networkEvents[].timestamp"
+    ],
+    "notes": [
+      "Frozen before any evaluator exists (T009). The T009 oracle must ignore volatileFields when comparing a real run against this golden.",
+      "Instrumented SHAs equal original SHAs: the fixtures are not modified by any observer (THREAT_MODEL T-05); the update event is observed through the fixture's own service-worker event log.",
+      "networkEvents are the minimal evidence set for the §4 decision procedure (E1/E6/E7/E8); a real run may legitimately contain more events (e.g. extra local requests) as long as the decision-procedure inputs agree."
+    ]
+  },
+  "report": {
+    "schema": "consentreplay.report/1",
+    "runId": "run-F02",
+    "createdAt": "2026-11-07T03:40:34.137Z",
+    "browserName": "chromium",
+    "browserVersion": "Google Chrome for Testing 158.0.8127.18",
+    "extensionId": "npcdaihljnaapehimpmcacgigficnnfe",
+    "v1Version": "1.0.0",
+    "v2Version": "2.0.0",
+    "v1OriginalSha256": "f2f13b5bb00e35bc817f0fd81d733c26dc1a92407104cfa9694cbb44029a2266",
+    "v1InstrumentedSha256": "f2f13b5bb00e35bc817f0fd81d733c26dc1a92407104cfa9694cbb44029a2266",
+    "v2OriginalSha256": "abf2373d2c517315115e46414d607c611161c3b8b6d24663d693d08eef4a3466",
+    "v2InstrumentedSha256": "abf2373d2c517315115e46414d607c611161c3b8b6d24663d693d08eef4a3466",
+    "updateEvent": {
+      "extensionId": "npcdaihljnaapehimpmcacgigficnnfe",
+      "reason": "update",
+      "previousVersion": "1.0.0",
+      "currentVersion": "2.0.0",
+      "observedAt": "2026-11-07T03:40:34.137Z",
+      "observerInstrumented": true,
+      "originalPackageSha256": "abf2373d2c517315115e46414d607c611161c3b8b6d24663d693d08eef4a3466",
+      "instrumentedPackageSha256": "abf2373d2c517315115e46414d607c611161c3b8b6d24663d693d08eef4a3466"
+    },
+    "consentBefore": "OPTED_OUT",
+    "consentAfter": "OPTED_IN",
+    "networkIsolationVerified": true,
+    "mockPageTriggerVerified": true,
+    "canaryPositiveControlPassed": true,
+    "networkEvents": [
+      {
+        "eventId": "ev-1",
+        "phase": "V2",
+        "scheme": "http",
+        "host": "127.0.0.1",
+        "method": "GET",
+        "containsCanary": false,
+        "canaryEncoding": "none",
+        "payloadVisibility": "visible",
+        "redirectedToLocalSink": false,
+        "timestamp": "2026-11-07T03:40:34.137Z"
+      }
+    ],
+    "result": "OPT_OUT_RESET",
+    "findings": [
+      "R3: consentAfter=OPTED_IN — the V2 onInstalled update handler unconditionally wrote telemetryEnabled=true; no canary egress was observed (E6=false), so the primary classification is OPT_OUT_RESET, not CANARY_EGRESS.",
+      "Update event valid (reason=update, previousVersion=1.0.0)."
+    ],
+    "limitations": [
+      "HTTPS payloads are never decrypted; an https event would be recorded as encrypted_unknown and must not be read as \"no canary\".",
+      "Local sink interception proves the extension attempted the request and it was captured locally; it does not prove a remote server received the data."
+    ]
+  }
+}

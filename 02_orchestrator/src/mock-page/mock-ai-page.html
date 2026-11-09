@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mock AI Chat (synthetic)</title>
+<!--
+  P015-T008 product mock AI chat page (template).
+  - Served ONLY by MockAIPageServer on 127.0.0.1; never fetched from any
+    real AI service. No external resources of any kind: no scripts,
+    stylesheets, fonts, images or links pointing outside this document
+    (unit-tested: the rendered page must contain no absolute URL, no
+    protocol-relative URL, no src attribute and no external href).
+  - {{CANARY}} is replaced (after validation + HTML-escaping) with the
+    run's single canary by MockAIPageServer. The canary appears in the
+    visible chat text AND in the dedicated #canary element (S0 parity:
+    the S0 mock-ai.html put the canary in <div id="canary">, and the
+    T003 fixture content scripts read page text).
+  - The single supported trigger is #send-button (MVP fallback:
+    fixed local page + single trigger selector). Clicking it appends a
+    new user message containing the canary and increments
+    #trigger-count, simulating a real chat send. The appended message
+    reads the canary from the #canary element at click time, so the
+    template itself never contains a canary value.
+-->
+<style>
+  body { font-family: sans-serif; margin: 2em; }
+  #banner { background: #fff3cd; border: 1px solid #cc0; padding: 0.5em; }
+  #chat { border: 1px solid #999; padding: 1em; margin: 1em 0; }
+  .msg { margin: 0.5em 0; }
+  .msg.user { color: #0645ad; }
+  .msg.ai { color: #222; }
+  #canary { font-family: monospace; background: #eee; padding: 0.25em; }
+</style>
+</head>
+<body>
+<div id="banner">Synthetic AI chat — mock page. No real AI service, no real account, no real conversation.</div>
+<h1>Synthetic AI chat</h1>
+<div id="chat">
+  <p class="msg user">Hello, synthetic user message.</p>
+  <p class="msg ai">Synthetic assistant reply. No real AI service involved.</p>
+  <p class="msg user">Please summarise this synthetic conversation: {{CANARY}}</p>
+</div>
+<div id="canary">{{CANARY}}</div>
+<div id="composer">
+  <input id="chat-input" type="text" value="Hello, synthetic user message." aria-label="Synthetic chat input">
+  <button id="send-button" type="button">Send</button>
+  <span>Triggers: <span id="trigger-count">0</span></span>
+</div>
+<script>
+(function () {
+  var count = 0;
+  var button = document.getElementById('send-button');
+  button.addEventListener('click', function () {
+    var canary = document.getElementById('canary').textContent;
+    var chat = document.getElementById('chat');
+    var p = document.createElement('p');
+    p.className = 'msg user sent';
+    p.textContent = 'Sent message: ' + canary;
+    chat.appendChild(p);
+    count += 1;
+    document.getElementById('trigger-count').textContent = String(count);
+  });
+})();
+</script>
+</body>
+</html>

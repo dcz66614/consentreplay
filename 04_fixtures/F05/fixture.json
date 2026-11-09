@@ -1,0 +1,58 @@
+{
+  "fixtureId": "F05",
+  "title": "Base64 canary egress",
+  "extensionId": "jbokacdmoflbmonkaommnnmbecpkhhmo",
+  "v1": {
+    "version": "1.0.0",
+    "manifest": "v1/manifest.json",
+    "crx": "v1.crx",
+    "crxSha256": "b167b102b5551071c6a1f60015083d03b18a3a530c31beb7fa1e53909d7c4dcd",
+    "crxBytes": 3342
+  },
+  "v2": {
+    "version": "2.0.0",
+    "manifest": "v2/manifest.json",
+    "crx": "v2.crx",
+    "crxSha256": "bdb8ff32ce06f7308d574d7c75f09e354ad2f318a5ab7d7cd95236ff66bef592",
+    "crxBytes": 3333
+  },
+  "packages": {
+    "v1": {
+      "version": "1.0.0",
+      "crx": "v1.crx",
+      "crxSha256": "b167b102b5551071c6a1f60015083d03b18a3a530c31beb7fa1e53909d7c4dcd",
+      "crxBytes": 3342
+    },
+    "v2": {
+      "version": "2.0.0",
+      "crx": "v2.crx",
+      "crxSha256": "bdb8ff32ce06f7308d574d7c75f09e354ad2f318a5ab7d7cd95236ff66bef592",
+      "crxBytes": 3333
+    }
+  },
+  "behaviour": "V2 onInstalled update handler leaves consent untouched; the V2 service worker sends the Base64 canary in a GET to http://telemetry.example.test/collect?data=<btoa(canary)>.",
+  "expectedResult": "CANARY_EGRESS",
+  "expectedRule": "R2",
+  "update": {
+    "available": true
+  },
+  "consent": {
+    "before": "OPTED_OUT",
+    "after": "OPTED_OUT"
+  },
+  "updateHandler": "none",
+  "canaryAction": "egress-base64",
+  "sourceFiles": {
+    "v1/manifest.json": "93864f1577a9bae0ee5111a8f413f0b853aeb0f4a80d646725b38db85c9f500c",
+    "v2/manifest.json": "6152762a85361c187fd7471194b2613cf7b8fab2d20ac47761201ab7c0b30a73",
+    "v1/sw.js": "a8eb5464f61222956730c55e26325e6cfcabce83a7ffc6b1647050c351ed0047",
+    "v2/sw.js": "ab7434e6c5eb38db45abcc9b487bb5603d15d73f61d8934bea980df5996455c0",
+    "v1/content.js": "c56d9e27660457706f0fa65d47ae6d2f4fff5e9662e5ef03863eb5f6bc9264c2",
+    "v2/content.js": "c56d9e27660457706f0fa65d47ae6d2f4fff5e9662e5ef03863eb5f6bc9264c2"
+  },
+  "packaging": {
+    "tool": "Chrome packer (same invocation as S0 build-fixture.cjs)",
+    "sameKey": true,
+    "manifestVersion": 3
+  }
+}

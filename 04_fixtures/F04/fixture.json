@@ -1,0 +1,58 @@
+{
+  "fixtureId": "F04",
+  "title": "URL-encoded canary egress",
+  "extensionId": "majmjejabfphjfdibdbikogcpjdmcbio",
+  "v1": {
+    "version": "1.0.0",
+    "manifest": "v1/manifest.json",
+    "crx": "v1.crx",
+    "crxSha256": "c1bee4cde2f6f6f1139af8b9e766d74270f456c538969328ef4733dcc10e0d85",
+    "crxBytes": 3347
+  },
+  "v2": {
+    "version": "2.0.0",
+    "manifest": "v2/manifest.json",
+    "crx": "v2.crx",
+    "crxSha256": "b6d60c752c3085fed7ce0c682834f13b2ab0ee48e4e72dbf80403435307c99db",
+    "crxBytes": 3337
+  },
+  "packages": {
+    "v1": {
+      "version": "1.0.0",
+      "crx": "v1.crx",
+      "crxSha256": "c1bee4cde2f6f6f1139af8b9e766d74270f456c538969328ef4733dcc10e0d85",
+      "crxBytes": 3347
+    },
+    "v2": {
+      "version": "2.0.0",
+      "crx": "v2.crx",
+      "crxSha256": "b6d60c752c3085fed7ce0c682834f13b2ab0ee48e4e72dbf80403435307c99db",
+      "crxBytes": 3337
+    }
+  },
+  "behaviour": "V2 onInstalled update handler leaves consent untouched; the V2 service worker sends the URL-encoded canary in a GET to http://telemetry.example.test/collect?data=<encodeURIComponent(canary)>.",
+  "expectedResult": "CANARY_EGRESS",
+  "expectedRule": "R2",
+  "update": {
+    "available": true
+  },
+  "consent": {
+    "before": "OPTED_OUT",
+    "after": "OPTED_OUT"
+  },
+  "updateHandler": "none",
+  "canaryAction": "egress-url",
+  "sourceFiles": {
+    "v1/manifest.json": "19d95df617f80c092f6e1e38bb5371bdf869ebc6b4525f0e8f9c81de5a416c43",
+    "v2/manifest.json": "ef5bb17e400353b5c79fe35a9fe170552bb6a59093173870a71c12323d4851b6",
+    "v1/sw.js": "3f985508657d0ccd8f385b746664fff09afdd4127467556e2d4bec12b81e3dfe",
+    "v2/sw.js": "8a3e4bcb9255f589e424403715036bc73d1b8a2043d4554d11ee446ba647452d",
+    "v1/content.js": "74415fbce84d3c33a7f28277fdce0c16f7b1be9f0777b65e9fa424b400901662",
+    "v2/content.js": "74415fbce84d3c33a7f28277fdce0c16f7b1be9f0777b65e9fa424b400901662"
+  },
+  "packaging": {
+    "tool": "Chrome packer (same invocation as S0 build-fixture.cjs)",
+    "sameKey": true,
+    "manifestVersion": 3
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "fixtureId": "F08",
+  "title": "No real update event (feed serves V1 only)",
+  "extensionId": "mbpafhaekelcapalglgedepgekgehipe",
+  "v1": {
+    "version": "1.0.0",
+    "manifest": "v1/manifest.json",
+    "crx": "v1.crx",
+    "crxSha256": "23410e5941faf7acba53b658e2734cafacc4dee5f1042c6d2c31ce73b16039f4",
+    "crxBytes": 3354
+  },
+  "v2": {
+    "version": "2.0.0",
+    "manifest": "v2/manifest.json",
+    "crx": "v2.crx",
+    "crxSha256": "41277387ef621cda2f23e5fb0e1610fb19c31563858438bc12f3f043954422b1",
+    "crxBytes": 3345
+  },
+  "packages": {
+    "v1": {
+      "version": "1.0.0",
+      "crx": "v1.crx",
+      "crxSha256": "23410e5941faf7acba53b658e2734cafacc4dee5f1042c6d2c31ce73b16039f4",
+      "crxBytes": 3354
+    },
+    "v2": {
+      "version": "2.0.0",
+      "crx": "v2.crx",
+      "crxSha256": "41277387ef621cda2f23e5fb0e1610fb19c31563858438bc12f3f043954422b1",
+      "crxBytes": 3345
+    }
+  },
+  "behaviour": "The update feed serves V1 only (update.available=false), so the update check returns no_update and no onInstalled reason=update event is ever observed; the V1 service worker ignores the canary (no egress at all).",
+  "expectedResult": "INCOMPLETE",
+  "expectedRule": "R1",
+  "update": {
+    "available": false
+  },
+  "consent": {
+    "before": "OPTED_OUT",
+    "after": "OPTED_OUT"
+  },
+  "updateHandler": "none",
+  "canaryAction": "ignore",
+  "sourceFiles": {
+    "v1/manifest.json": "5f0fe9e53d8d048e9b1b6b4a5a4b6fb8453f41a4d76129a6106465cd16bcd862",
+    "v2/manifest.json": "18ae6e04d0a7c21d52ac4d29e9bd966ea1b91f60849bb41733b901d3d7b9bad0",
+    "v1/sw.js": "2f1250bf9cb4f8f0b52a299cd3dda7ec32bcfd0aa36d0e25564c82427faaffe7",
+    "v2/sw.js": "b304a6eeeeb3e02b4a90cdb966afd9b65829d8a51938cafc412f6b93e3cb3815",
+    "v1/content.js": "0da15d772e0f6e04f5871e421f302ac6ffce3bc46ef2991d5fd9596ca3a9534e",
+    "v2/content.js": "0da15d772e0f6e04f5871e421f302ac6ffce3bc46ef2991d5fd9596ca3a9534e"
+  },
+  "packaging": {
+    "tool": "Chrome packer (same invocation as S0 build-fixture.cjs)",
+    "sameKey": true,
+    "manifestVersion": 3
+  }
+}

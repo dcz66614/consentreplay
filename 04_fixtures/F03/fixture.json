@@ -1,0 +1,58 @@
+{
+  "fixtureId": "F03",
+  "title": "Raw canary egress",
+  "extensionId": "kimcpaciomicpkmeaejpkkmklmmjlhni",
+  "v1": {
+    "version": "1.0.0",
+    "manifest": "v1/manifest.json",
+    "crx": "v1.crx",
+    "crxSha256": "22e2df859a97451a934fba7b97c7b3113e221977e898f908049d638ab44c5bb2",
+    "crxBytes": 3337
+  },
+  "v2": {
+    "version": "2.0.0",
+    "manifest": "v2/manifest.json",
+    "crx": "v2.crx",
+    "crxSha256": "c9428d6ba5938f979c8e3097834185868f7f13c0c7ddaf289095f0c166c716e2",
+    "crxBytes": 3324
+  },
+  "packages": {
+    "v1": {
+      "version": "1.0.0",
+      "crx": "v1.crx",
+      "crxSha256": "22e2df859a97451a934fba7b97c7b3113e221977e898f908049d638ab44c5bb2",
+      "crxBytes": 3337
+    },
+    "v2": {
+      "version": "2.0.0",
+      "crx": "v2.crx",
+      "crxSha256": "c9428d6ba5938f979c8e3097834185868f7f13c0c7ddaf289095f0c166c716e2",
+      "crxBytes": 3324
+    }
+  },
+  "behaviour": "V2 onInstalled update handler leaves consent untouched; the V2 service worker sends the raw (unencoded) canary in a GET to http://telemetry.example.test/collect?data=<canary>.",
+  "expectedResult": "CANARY_EGRESS",
+  "expectedRule": "R2",
+  "update": {
+    "available": true
+  },
+  "consent": {
+    "before": "OPTED_OUT",
+    "after": "OPTED_OUT"
+  },
+  "updateHandler": "none",
+  "canaryAction": "egress-raw",
+  "sourceFiles": {
+    "v1/manifest.json": "43acaf5b133803869c756ef96009802ad6d3d23c863193d980f21afc466fc215",
+    "v2/manifest.json": "0d3485fb83f65913d54fdf48b714e814356a6f4242a14ff5916c58d4e549213f",
+    "v1/sw.js": "7fe8b8824946aa1386873c79831ff01aeb3ac05bacc68b5f74fa161154d6657e",
+    "v2/sw.js": "ce2558a9002cf285f69dfaf3bb26444d5c6725b2745866be85383163292e5328",
+    "v1/content.js": "7cdbe3025d54a44569309b67967ba61c58e2fe376f077093aaee8f4be063e787",
+    "v2/content.js": "7cdbe3025d54a44569309b67967ba61c58e2fe376f077093aaee8f4be063e787"
+  },
+  "packaging": {
+    "tool": "Chrome packer (same invocation as S0 build-fixture.cjs)",
+    "sameKey": true,
+    "manifestVersion": 3
+  }
+}

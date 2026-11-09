@@ -1,0 +1,47 @@
+{
+  "extensionId": "ddajimppneepildllmanlkpighcfnhoj",
+  "updateUrl": "http://127.0.0.1:8901/update.xml",
+  "consentKey": "telemetryEnabled",
+  "packages": {
+    "v1": {
+      "version": "1.0.0",
+      "crx": "v1.crx",
+      "crxSha256": "a7997f52d5bcfc7aaa8985e083d3a6e90474de0c0ecbf1b2aae7ffdb546447fb",
+      "crxBytes": 3017,
+      "sourceFiles": [
+        {
+          "file": "manifest.json",
+          "sha256": "ab8c50e9d57fa075422c6fb3f99c2ee922fdf103782369117b6764e4f17cdaa8"
+        },
+        {
+          "file": "sw.js",
+          "sha256": "0be7c33704f39b5fd35bfa572b17c1b73116a9a26c16d9fa32b87530de2b5606"
+        },
+        {
+          "file": "content.js",
+          "sha256": "4cd9ae022a1b21bd187da97c9a794c57dc3017f266d05a86a0ab792e60435082"
+        }
+      ]
+    },
+    "v2": {
+      "version": "2.0.0",
+      "crx": "v2.crx",
+      "crxSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+      "crxBytes": 3017,
+      "sourceFiles": [
+        {
+          "file": "manifest.json",
+          "sha256": "036305a8976cb88f6b0ffbe1c5fe42e8970af1c8092bbb84a1ef9c9e422bb7f7"
+        },
+        {
+          "file": "sw.js",
+          "sha256": "0be7c33704f39b5fd35bfa572b17c1b73116a9a26c16d9fa32b87530de2b5606"
+        },
+        {
+          "file": "content.js",
+          "sha256": "4cd9ae022a1b21bd187da97c9a794c57dc3017f266d05a86a0ab792e60435082"
+        }
+      ]
+    }
+  }
+}

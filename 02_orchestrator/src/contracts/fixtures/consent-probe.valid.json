@@ -1,0 +1,1 @@
+[{"description":"boolean opt-out value","instance":{"area":"local","key":"telemetryEnabled","optedOutValue":false}},{"description":"string opt-out value","instance":{"area":"local","key":"dataCollection","optedOutValue":"off"}},{"description":"numeric opt-out value","instance":{"area":"local","key":"telemetryLevel","optedOutValue":0}}]

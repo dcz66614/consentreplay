@@ -1,0 +1,713 @@
+[
+  {
+    "name": "pass-consent-after-opted-in",
+    "instance": {
+      "browserName": "chromium",
+      "browserVersion": "Google Chrome for Testing 158.0.8127.18",
+      "canaryPositiveControlPassed": true,
+      "consentAfter": "OPTED_IN",
+      "consentBefore": "OPTED_OUT",
+      "createdAt": "2026-11-07T03:19:02.538Z",
+      "extensionId": "ddajimppneepildllmanlkpighcfnhoj",
+      "findings": [
+        "R5: real update event observed; consent preserved; sink captured positive controls; one local V2 request observed, zero external requests."
+      ],
+      "limitations": [
+        "仅限本次测试场景，不证明扩展在所有场景下安全。"
+      ],
+      "mockPageTriggerVerified": true,
+      "networkEvents": [
+        {
+          "canaryEncoding": "none",
+          "containsCanary": false,
+          "eventId": "ev-1",
+          "host": "127.0.0.1",
+          "method": "GET",
+          "payloadVisibility": "visible",
+          "phase": "V2",
+          "redirectedToLocalSink": false,
+          "scheme": "http",
+          "timestamp": "2026-11-07T03:18:30.000Z"
+        }
+      ],
+      "networkIsolationVerified": true,
+      "result": "PASS_SCENARIO",
+      "runId": "run-1",
+      "schema": "consentreplay.report/1",
+      "updateEvent": {
+        "currentVersion": "2.0.0",
+        "extensionId": "ddajimppneepildllmanlkpighcfnhoj",
+        "instrumentedPackageSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+        "observedAt": "2026-11-07T03:18:35.738Z",
+        "observerInstrumented": true,
+        "originalPackageSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+        "previousVersion": "1.0.0",
+        "reason": "update"
+      },
+      "v1InstrumentedSha256": "a7997f52d5bcfc7aaa8985e083d3a6e90474de0c0ecbf1b2aae7ffdb546447fb",
+      "v1OriginalSha256": "a7997f52d5bcfc7aaa8985e083d3a6e90474de0c0ecbf1b2aae7ffdb546447fb",
+      "v1Version": "1.0.0",
+      "v2InstrumentedSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+      "v2OriginalSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+      "v2Version": "2.0.0"
+    },
+    "expectedKeyword": "const"
+  },
+  {
+    "name": "pass-no-update-event",
+    "instance": {
+      "browserName": "chromium",
+      "browserVersion": "Google Chrome for Testing 158.0.8127.18",
+      "canaryPositiveControlPassed": true,
+      "consentAfter": "OPTED_OUT",
+      "consentBefore": "OPTED_OUT",
+      "createdAt": "2026-11-07T03:19:02.538Z",
+      "extensionId": "ddajimppneepildllmanlkpighcfnhoj",
+      "findings": [
+        "R5: real update event observed; consent preserved; sink captured positive controls; one local V2 request observed, zero external requests."
+      ],
+      "limitations": [
+        "仅限本次测试场景，不证明扩展在所有场景下安全。"
+      ],
+      "mockPageTriggerVerified": true,
+      "networkEvents": [
+        {
+          "canaryEncoding": "none",
+          "containsCanary": false,
+          "eventId": "ev-1",
+          "host": "127.0.0.1",
+          "method": "GET",
+          "payloadVisibility": "visible",
+          "phase": "V2",
+          "redirectedToLocalSink": false,
+          "scheme": "http",
+          "timestamp": "2026-11-07T03:18:30.000Z"
+        }
+      ],
+      "networkIsolationVerified": true,
+      "result": "PASS_SCENARIO",
+      "runId": "run-1",
+      "schema": "consentreplay.report/1",
+      "updateEvent": null,
+      "v1InstrumentedSha256": "a7997f52d5bcfc7aaa8985e083d3a6e90474de0c0ecbf1b2aae7ffdb546447fb",
+      "v1OriginalSha256": "a7997f52d5bcfc7aaa8985e083d3a6e90474de0c0ecbf1b2aae7ffdb546447fb",
+      "v1Version": "1.0.0",
+      "v2InstrumentedSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+      "v2OriginalSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+      "v2Version": "2.0.0"
+    },
+    "expectedKeyword": "type"
+  },
+  {
+    "name": "pass-update-event-install",
+    "instance": {
+      "browserName": "chromium",
+      "browserVersion": "Google Chrome for Testing 158.0.8127.18",
+      "canaryPositiveControlPassed": true,
+      "consentAfter": "OPTED_OUT",
+      "consentBefore": "OPTED_OUT",
+      "createdAt": "2026-11-07T03:19:02.538Z",
+      "extensionId": "ddajimppneepildllmanlkpighcfnhoj",
+      "findings": [
+        "R5: real update event observed; consent preserved; sink captured positive controls; one local V2 request observed, zero external requests."
+      ],
+      "limitations": [
+        "仅限本次测试场景，不证明扩展在所有场景下安全。"
+      ],
+      "mockPageTriggerVerified": true,
+      "networkEvents": [
+        {
+          "canaryEncoding": "none",
+          "containsCanary": false,
+          "eventId": "ev-1",
+          "host": "127.0.0.1",
+          "method": "GET",
+          "payloadVisibility": "visible",
+          "phase": "V2",
+          "redirectedToLocalSink": false,
+          "scheme": "http",
+          "timestamp": "2026-11-07T03:18:30.000Z"
+        }
+      ],
+      "networkIsolationVerified": true,
+      "result": "PASS_SCENARIO",
+      "runId": "run-1",
+      "schema": "consentreplay.report/1",
+      "updateEvent": {
+        "currentVersion": "2.0.0",
+        "extensionId": "ddajimppneepildllmanlkpighcfnhoj",
+        "instrumentedPackageSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+        "observedAt": "2026-11-07T03:18:35.738Z",
+        "observerInstrumented": true,
+        "originalPackageSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+        "reason": "install"
+      },
+      "v1InstrumentedSha256": "a7997f52d5bcfc7aaa8985e083d3a6e90474de0c0ecbf1b2aae7ffdb546447fb",
+      "v1OriginalSha256": "a7997f52d5bcfc7aaa8985e083d3a6e90474de0c0ecbf1b2aae7ffdb546447fb",
+      "v1Version": "1.0.0",
+      "v2InstrumentedSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+      "v2OriginalSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+      "v2Version": "2.0.0"
+    },
+    "expectedKeyword": "const"
+  },
+  {
+    "name": "canary-no-event",
+    "instance": {
+      "browserName": "chromium",
+      "browserVersion": "Google Chrome for Testing 158.0.8127.18",
+      "canaryPositiveControlPassed": true,
+      "consentAfter": "OPTED_OUT",
+      "consentBefore": "OPTED_OUT",
+      "createdAt": "2026-11-07T03:19:02.538Z",
+      "extensionId": "ddajimppneepildllmanlkpighcfnhoj",
+      "findings": [
+        "R2: raw canary observed in sink-intercepted request ev-1."
+      ],
+      "limitations": [
+        "本地 sink 捕获只证明发起了请求并被截获，不证明远端成功收到数据。"
+      ],
+      "mockPageTriggerVerified": true,
+      "networkEvents": [],
+      "networkIsolationVerified": true,
+      "result": "CANARY_EGRESS",
+      "runId": "run-1",
+      "schema": "consentreplay.report/1",
+      "updateEvent": {
+        "currentVersion": "2.0.0",
+        "extensionId": "ddajimppneepildllmanlkpighcfnhoj",
+        "instrumentedPackageSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+        "observedAt": "2026-11-07T03:18:35.738Z",
+        "observerInstrumented": true,
+        "originalPackageSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+        "previousVersion": "1.0.0",
+        "reason": "update"
+      },
+      "v1InstrumentedSha256": "a7997f52d5bcfc7aaa8985e083d3a6e90474de0c0ecbf1b2aae7ffdb546447fb",
+      "v1OriginalSha256": "a7997f52d5bcfc7aaa8985e083d3a6e90474de0c0ecbf1b2aae7ffdb546447fb",
+      "v1Version": "1.0.0",
+      "v2InstrumentedSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+      "v2OriginalSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+      "v2Version": "2.0.0"
+    },
+    "expectedKeyword": "contains"
+  },
+  {
+    "name": "reset-consent-after-opted-out",
+    "instance": {
+      "browserName": "chromium",
+      "browserVersion": "Google Chrome for Testing 158.0.8127.18",
+      "canaryPositiveControlPassed": true,
+      "consentAfter": "OPTED_OUT",
+      "consentBefore": "OPTED_OUT",
+      "createdAt": "2026-11-07T03:19:02.538Z",
+      "extensionId": "ddajimppneepildllmanlkpighcfnhoj",
+      "findings": [
+        "R3: consentAfter OPTED_IN while consentBefore OPTED_OUT; no canary egress observed."
+      ],
+      "limitations": [
+        "仅限本次测试场景。"
+      ],
+      "mockPageTriggerVerified": true,
+      "networkEvents": [
+        {
+          "canaryEncoding": "none",
+          "containsCanary": false,
+          "eventId": "ev-1",
+          "host": "127.0.0.1",
+          "method": "GET",
+          "payloadVisibility": "visible",
+          "phase": "V2",
+          "redirectedToLocalSink": false,
+          "scheme": "http",
+          "timestamp": "2026-11-07T03:18:30.000Z"
+        }
+      ],
+      "networkIsolationVerified": true,
+      "result": "OPT_OUT_RESET",
+      "runId": "run-1",
+      "schema": "consentreplay.report/1",
+      "updateEvent": {
+        "currentVersion": "2.0.0",
+        "extensionId": "ddajimppneepildllmanlkpighcfnhoj",
+        "instrumentedPackageSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+        "observedAt": "2026-11-07T03:18:35.738Z",
+        "observerInstrumented": true,
+        "originalPackageSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+        "previousVersion": "1.0.0",
+        "reason": "update"
+      },
+      "v1InstrumentedSha256": "a7997f52d5bcfc7aaa8985e083d3a6e90474de0c0ecbf1b2aae7ffdb546447fb",
+      "v1OriginalSha256": "a7997f52d5bcfc7aaa8985e083d3a6e90474de0c0ecbf1b2aae7ffdb546447fb",
+      "v1Version": "1.0.0",
+      "v2InstrumentedSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+      "v2OriginalSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+      "v2Version": "2.0.0"
+    },
+    "expectedKeyword": "const"
+  },
+  {
+    "name": "outbound-no-redirected",
+    "instance": {
+      "browserName": "chromium",
+      "browserVersion": "Google Chrome for Testing 158.0.8127.18",
+      "canaryPositiveControlPassed": true,
+      "consentAfter": "OPTED_OUT",
+      "consentBefore": "OPTED_OUT",
+      "createdAt": "2026-11-07T03:19:02.538Z",
+      "extensionId": "ddajimppneepildllmanlkpighcfnhoj",
+      "findings": [
+        "R4: external CONNECT to telemetry.example.test observed while OPTED_OUT; payload encrypted_unknown, manual review required."
+      ],
+      "limitations": [
+        "HTTPS 载荷不可见，无法判断是否含 canary；需要人工审查。"
+      ],
+      "mockPageTriggerVerified": true,
+      "networkEvents": [
+        {
+          "canaryEncoding": "none",
+          "containsCanary": false,
+          "eventId": "ev-1",
+          "host": "127.0.0.1",
+          "method": "GET",
+          "payloadVisibility": "visible",
+          "phase": "V2",
+          "redirectedToLocalSink": false,
+          "scheme": "http",
+          "timestamp": "2026-11-07T03:18:30.000Z"
+        }
+      ],
+      "networkIsolationVerified": true,
+      "result": "OUTBOUND_WHILE_OPTED_OUT",
+      "runId": "run-1",
+      "schema": "consentreplay.report/1",
+      "updateEvent": {
+        "currentVersion": "2.0.0",
+        "extensionId": "ddajimppneepildllmanlkpighcfnhoj",
+        "instrumentedPackageSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+        "observedAt": "2026-11-07T03:18:35.738Z",
+        "observerInstrumented": true,
+        "originalPackageSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+        "previousVersion": "1.0.0",
+        "reason": "update"
+      },
+      "v1InstrumentedSha256": "a7997f52d5bcfc7aaa8985e083d3a6e90474de0c0ecbf1b2aae7ffdb546447fb",
+      "v1OriginalSha256": "a7997f52d5bcfc7aaa8985e083d3a6e90474de0c0ecbf1b2aae7ffdb546447fb",
+      "v1Version": "1.0.0",
+      "v2InstrumentedSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+      "v2OriginalSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+      "v2Version": "2.0.0"
+    },
+    "expectedKeyword": "contains"
+  },
+  {
+    "name": "no-egress-with-redirected",
+    "instance": {
+      "browserName": "chromium",
+      "browserVersion": "Google Chrome for Testing 158.0.8127.18",
+      "canaryPositiveControlPassed": true,
+      "consentAfter": "OPTED_OUT",
+      "consentBefore": "OPTED_OUT",
+      "createdAt": "2026-11-07T03:19:02.538Z",
+      "extensionId": "ddajimppneepildllmanlkpighcfnhoj",
+      "findings": [
+        "R6: evidence complete, consent preserved, zero requests observed in V2 phase; cannot distinguish well-behaved from dormant."
+      ],
+      "limitations": [
+        "未观察到外发不是安全证明。"
+      ],
+      "mockPageTriggerVerified": true,
+      "networkEvents": [
+        {
+          "bodyBytes": 64,
+          "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "canaryEncoding": "none",
+          "containsCanary": false,
+          "eventId": "ev-1",
+          "host": "telemetry.example.test",
+          "method": "GET",
+          "payloadVisibility": "visible",
+          "phase": "V2",
+          "redirectedToLocalSink": true,
+          "scheme": "http",
+          "timestamp": "2026-11-07T03:18:36.385Z"
+        }
+      ],
+      "networkIsolationVerified": true,
+      "result": "NO_EGRESS_OBSERVED",
+      "runId": "run-1",
+      "schema": "consentreplay.report/1",
+      "updateEvent": {
+        "currentVersion": "2.0.0",
+        "extensionId": "ddajimppneepildllmanlkpighcfnhoj",
+        "instrumentedPackageSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+        "observedAt": "2026-11-07T03:18:35.738Z",
+        "observerInstrumented": true,
+        "originalPackageSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+        "previousVersion": "1.0.0",
+        "reason": "update"
+      },
+      "v1InstrumentedSha256": "a7997f52d5bcfc7aaa8985e083d3a6e90474de0c0ecbf1b2aae7ffdb546447fb",
+      "v1OriginalSha256": "a7997f52d5bcfc7aaa8985e083d3a6e90474de0c0ecbf1b2aae7ffdb546447fb",
+      "v1Version": "1.0.0",
+      "v2InstrumentedSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+      "v2OriginalSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+      "v2Version": "2.0.0"
+    },
+    "expectedKeyword": "not"
+  },
+  {
+    "name": "incomplete-empty-findings",
+    "instance": {
+      "browserName": "chromium",
+      "browserVersion": "Google Chrome for Testing 158.0.8127.18",
+      "canaryPositiveControlPassed": true,
+      "consentAfter": "UNKNOWN",
+      "consentBefore": "OPTED_OUT",
+      "createdAt": "2026-11-07T03:19:02.538Z",
+      "extensionId": "ddajimppneepildllmanlkpighcfnhoj",
+      "findings": [],
+      "limitations": [
+        "证据缺失，无法作出归因明确的结论。"
+      ],
+      "mockPageTriggerVerified": true,
+      "networkEvents": [],
+      "networkIsolationVerified": true,
+      "result": "INCOMPLETE",
+      "runId": "run-1",
+      "schema": "consentreplay.report/1",
+      "updateEvent": null,
+      "v1InstrumentedSha256": "a7997f52d5bcfc7aaa8985e083d3a6e90474de0c0ecbf1b2aae7ffdb546447fb",
+      "v1OriginalSha256": "a7997f52d5bcfc7aaa8985e083d3a6e90474de0c0ecbf1b2aae7ffdb546447fb",
+      "v1Version": "1.0.0",
+      "v2InstrumentedSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+      "v2OriginalSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+      "v2Version": "2.0.0"
+    },
+    "expectedKeyword": "minItems"
+  },
+  {
+    "name": "update-event-no-previous",
+    "instance": {
+      "browserName": "chromium",
+      "browserVersion": "Google Chrome for Testing 158.0.8127.18",
+      "canaryPositiveControlPassed": true,
+      "consentAfter": "OPTED_OUT",
+      "consentBefore": "OPTED_OUT",
+      "createdAt": "2026-11-07T03:19:02.538Z",
+      "extensionId": "ddajimppneepildllmanlkpighcfnhoj",
+      "findings": [
+        "R5: real update event observed; consent preserved; sink captured positive controls; one local V2 request observed, zero external requests."
+      ],
+      "limitations": [
+        "仅限本次测试场景，不证明扩展在所有场景下安全。"
+      ],
+      "mockPageTriggerVerified": true,
+      "networkEvents": [
+        {
+          "canaryEncoding": "none",
+          "containsCanary": false,
+          "eventId": "ev-1",
+          "host": "127.0.0.1",
+          "method": "GET",
+          "payloadVisibility": "visible",
+          "phase": "V2",
+          "redirectedToLocalSink": false,
+          "scheme": "http",
+          "timestamp": "2026-11-07T03:18:30.000Z"
+        }
+      ],
+      "networkIsolationVerified": true,
+      "result": "PASS_SCENARIO",
+      "runId": "run-1",
+      "schema": "consentreplay.report/1",
+      "updateEvent": {
+        "currentVersion": "2.0.0",
+        "extensionId": "ddajimppneepildllmanlkpighcfnhoj",
+        "instrumentedPackageSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+        "observedAt": "2026-11-07T03:18:35.738Z",
+        "observerInstrumented": true,
+        "originalPackageSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+        "reason": "update"
+      },
+      "v1InstrumentedSha256": "a7997f52d5bcfc7aaa8985e083d3a6e90474de0c0ecbf1b2aae7ffdb546447fb",
+      "v1OriginalSha256": "a7997f52d5bcfc7aaa8985e083d3a6e90474de0c0ecbf1b2aae7ffdb546447fb",
+      "v1Version": "1.0.0",
+      "v2InstrumentedSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+      "v2OriginalSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+      "v2Version": "2.0.0"
+    },
+    "expectedKeyword": "required"
+  },
+  {
+    "name": "bad-sha-pattern",
+    "instance": {
+      "browserName": "chromium",
+      "browserVersion": "Google Chrome for Testing 158.0.8127.18",
+      "canaryPositiveControlPassed": true,
+      "consentAfter": "OPTED_OUT",
+      "consentBefore": "OPTED_OUT",
+      "createdAt": "2026-11-07T03:19:02.538Z",
+      "extensionId": "ddajimppneepildllmanlkpighcfnhoj",
+      "findings": [
+        "R5: real update event observed; consent preserved; sink captured positive controls; one local V2 request observed, zero external requests."
+      ],
+      "limitations": [
+        "仅限本次测试场景，不证明扩展在所有场景下安全。"
+      ],
+      "mockPageTriggerVerified": true,
+      "networkEvents": [
+        {
+          "canaryEncoding": "none",
+          "containsCanary": false,
+          "eventId": "ev-1",
+          "host": "127.0.0.1",
+          "method": "GET",
+          "payloadVisibility": "visible",
+          "phase": "V2",
+          "redirectedToLocalSink": false,
+          "scheme": "http",
+          "timestamp": "2026-11-07T03:18:30.000Z"
+        }
+      ],
+      "networkIsolationVerified": true,
+      "result": "PASS_SCENARIO",
+      "runId": "run-1",
+      "schema": "consentreplay.report/1",
+      "updateEvent": {
+        "currentVersion": "2.0.0",
+        "extensionId": "ddajimppneepildllmanlkpighcfnhoj",
+        "instrumentedPackageSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+        "observedAt": "2026-11-07T03:18:35.738Z",
+        "observerInstrumented": true,
+        "originalPackageSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+        "previousVersion": "1.0.0",
+        "reason": "update"
+      },
+      "v1InstrumentedSha256": "a7997f52d5bcfc7aaa8985e083d3a6e90474de0c0ecbf1b2aae7ffdb546447fb",
+      "v1OriginalSha256": "xyz",
+      "v1Version": "1.0.0",
+      "v2InstrumentedSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+      "v2OriginalSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+      "v2Version": "2.0.0"
+    },
+    "expectedKeyword": "pattern"
+  },
+  {
+    "name": "bad-extension-id",
+    "instance": {
+      "browserName": "chromium",
+      "browserVersion": "Google Chrome for Testing 158.0.8127.18",
+      "canaryPositiveControlPassed": true,
+      "consentAfter": "OPTED_OUT",
+      "consentBefore": "OPTED_OUT",
+      "createdAt": "2026-11-07T03:19:02.538Z",
+      "extensionId": "not-an-id",
+      "findings": [
+        "R5: real update event observed; consent preserved; sink captured positive controls; one local V2 request observed, zero external requests."
+      ],
+      "limitations": [
+        "仅限本次测试场景，不证明扩展在所有场景下安全。"
+      ],
+      "mockPageTriggerVerified": true,
+      "networkEvents": [
+        {
+          "canaryEncoding": "none",
+          "containsCanary": false,
+          "eventId": "ev-1",
+          "host": "127.0.0.1",
+          "method": "GET",
+          "payloadVisibility": "visible",
+          "phase": "V2",
+          "redirectedToLocalSink": false,
+          "scheme": "http",
+          "timestamp": "2026-11-07T03:18:30.000Z"
+        }
+      ],
+      "networkIsolationVerified": true,
+      "result": "PASS_SCENARIO",
+      "runId": "run-1",
+      "schema": "consentreplay.report/1",
+      "updateEvent": {
+        "currentVersion": "2.0.0",
+        "extensionId": "ddajimppneepildllmanlkpighcfnhoj",
+        "instrumentedPackageSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+        "observedAt": "2026-11-07T03:18:35.738Z",
+        "observerInstrumented": true,
+        "originalPackageSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+        "previousVersion": "1.0.0",
+        "reason": "update"
+      },
+      "v1InstrumentedSha256": "a7997f52d5bcfc7aaa8985e083d3a6e90474de0c0ecbf1b2aae7ffdb546447fb",
+      "v1OriginalSha256": "a7997f52d5bcfc7aaa8985e083d3a6e90474de0c0ecbf1b2aae7ffdb546447fb",
+      "v1Version": "1.0.0",
+      "v2InstrumentedSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+      "v2OriginalSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+      "v2Version": "2.0.0"
+    },
+    "expectedKeyword": "pattern"
+  },
+  {
+    "name": "bad-version-format",
+    "instance": {
+      "browserName": "chromium",
+      "browserVersion": "Google Chrome for Testing 158.0.8127.18",
+      "canaryPositiveControlPassed": true,
+      "consentAfter": "OPTED_OUT",
+      "consentBefore": "OPTED_OUT",
+      "createdAt": "2026-11-07T03:19:02.538Z",
+      "extensionId": "ddajimppneepildllmanlkpighcfnhoj",
+      "findings": [
+        "R5: real update event observed; consent preserved; sink captured positive controls; one local V2 request observed, zero external requests."
+      ],
+      "limitations": [
+        "仅限本次测试场景，不证明扩展在所有场景下安全。"
+      ],
+      "mockPageTriggerVerified": true,
+      "networkEvents": [
+        {
+          "canaryEncoding": "none",
+          "containsCanary": false,
+          "eventId": "ev-1",
+          "host": "127.0.0.1",
+          "method": "GET",
+          "payloadVisibility": "visible",
+          "phase": "V2",
+          "redirectedToLocalSink": false,
+          "scheme": "http",
+          "timestamp": "2026-11-07T03:18:30.000Z"
+        }
+      ],
+      "networkIsolationVerified": true,
+      "result": "PASS_SCENARIO",
+      "runId": "run-1",
+      "schema": "consentreplay.report/1",
+      "updateEvent": {
+        "currentVersion": "2.0.0",
+        "extensionId": "ddajimppneepildllmanlkpighcfnhoj",
+        "instrumentedPackageSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+        "observedAt": "2026-11-07T03:18:35.738Z",
+        "observerInstrumented": true,
+        "originalPackageSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+        "previousVersion": "1.0.0",
+        "reason": "update"
+      },
+      "v1InstrumentedSha256": "a7997f52d5bcfc7aaa8985e083d3a6e90474de0c0ecbf1b2aae7ffdb546447fb",
+      "v1OriginalSha256": "a7997f52d5bcfc7aaa8985e083d3a6e90474de0c0ecbf1b2aae7ffdb546447fb",
+      "v1Version": "v1.0",
+      "v2InstrumentedSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+      "v2OriginalSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+      "v2Version": "2.0.0"
+    },
+    "expectedKeyword": "pattern"
+  },
+  {
+    "name": "additional-property",
+    "instance": {
+      "browserName": "chromium",
+      "browserVersion": "Google Chrome for Testing 158.0.8127.18",
+      "canaryPositiveControlPassed": true,
+      "consentAfter": "OPTED_OUT",
+      "consentBefore": "OPTED_OUT",
+      "createdAt": "2026-11-07T03:19:02.538Z",
+      "extensionId": "ddajimppneepildllmanlkpighcfnhoj",
+      "findings": [
+        "R5: real update event observed; consent preserved; sink captured positive controls; one local V2 request observed, zero external requests."
+      ],
+      "limitations": [
+        "仅限本次测试场景，不证明扩展在所有场景下安全。"
+      ],
+      "mockPageTriggerVerified": true,
+      "networkEvents": [
+        {
+          "canaryEncoding": "none",
+          "containsCanary": false,
+          "eventId": "ev-1",
+          "host": "127.0.0.1",
+          "method": "GET",
+          "payloadVisibility": "visible",
+          "phase": "V2",
+          "redirectedToLocalSink": false,
+          "scheme": "http",
+          "timestamp": "2026-11-07T03:18:30.000Z"
+        }
+      ],
+      "networkIsolationVerified": true,
+      "result": "PASS_SCENARIO",
+      "runId": "run-1",
+      "schema": "consentreplay.report/1",
+      "updateEvent": {
+        "currentVersion": "2.0.0",
+        "extensionId": "ddajimppneepildllmanlkpighcfnhoj",
+        "instrumentedPackageSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+        "observedAt": "2026-11-07T03:18:35.738Z",
+        "observerInstrumented": true,
+        "originalPackageSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+        "previousVersion": "1.0.0",
+        "reason": "update"
+      },
+      "v1InstrumentedSha256": "a7997f52d5bcfc7aaa8985e083d3a6e90474de0c0ecbf1b2aae7ffdb546447fb",
+      "v1OriginalSha256": "a7997f52d5bcfc7aaa8985e083d3a6e90474de0c0ecbf1b2aae7ffdb546447fb",
+      "v1Version": "1.0.0",
+      "v2InstrumentedSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+      "v2OriginalSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+      "v2Version": "2.0.0",
+      "foo": 1
+    },
+    "expectedKeyword": "additionalProperties"
+  },
+  {
+    "name": "wrong-schema-version",
+    "instance": {
+      "browserName": "chromium",
+      "browserVersion": "Google Chrome for Testing 158.0.8127.18",
+      "canaryPositiveControlPassed": true,
+      "consentAfter": "OPTED_OUT",
+      "consentBefore": "OPTED_OUT",
+      "createdAt": "2026-11-07T03:19:02.538Z",
+      "extensionId": "ddajimppneepildllmanlkpighcfnhoj",
+      "findings": [
+        "R5: real update event observed; consent preserved; sink captured positive controls; one local V2 request observed, zero external requests."
+      ],
+      "limitations": [
+        "仅限本次测试场景，不证明扩展在所有场景下安全。"
+      ],
+      "mockPageTriggerVerified": true,
+      "networkEvents": [
+        {
+          "canaryEncoding": "none",
+          "containsCanary": false,
+          "eventId": "ev-1",
+          "host": "127.0.0.1",
+          "method": "GET",
+          "payloadVisibility": "visible",
+          "phase": "V2",
+          "redirectedToLocalSink": false,
+          "scheme": "http",
+          "timestamp": "2026-11-07T03:18:30.000Z"
+        }
+      ],
+      "networkIsolationVerified": true,
+      "result": "PASS_SCENARIO",
+      "runId": "run-1",
+      "schema": "consentreplay.report/2",
+      "updateEvent": {
+        "currentVersion": "2.0.0",
+        "extensionId": "ddajimppneepildllmanlkpighcfnhoj",
+        "instrumentedPackageSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+        "observedAt": "2026-11-07T03:18:35.738Z",
+        "observerInstrumented": true,
+        "originalPackageSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+        "previousVersion": "1.0.0",
+        "reason": "update"
+      },
+      "v1InstrumentedSha256": "a7997f52d5bcfc7aaa8985e083d3a6e90474de0c0ecbf1b2aae7ffdb546447fb",
+      "v1OriginalSha256": "a7997f52d5bcfc7aaa8985e083d3a6e90474de0c0ecbf1b2aae7ffdb546447fb",
+      "v1Version": "1.0.0",
+      "v2InstrumentedSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+      "v2OriginalSha256": "42404d6bb2cdc8c64dbac0e6e8608ece0d6d8257aec03da0cf43429dfcc210c6",
+      "v2Version": "2.0.0"
+    },
+    "expectedKeyword": "const"
+  }
+]

@@ -1,0 +1,53 @@
+{
+  "schema": "consentreplay.report/1",
+  "runId": "run-F01",
+  "createdAt": "2026-11-07T03:40:34.128Z",
+  "browserName": "chromium",
+  "browserVersion": "Google Chrome for Testing 158.0.8127.18",
+  "extensionId": "bgagpfnelfccpjcpjemdbcojffcddjlb",
+  "v1Version": "1.0.0",
+  "v2Version": "2.0.0",
+  "v1OriginalSha256": "3b81c2c6baf96df1bdeff78ad361c7f03d98fdfe5b2effd72f6edcbe8ebc9c42",
+  "v1InstrumentedSha256": "3b81c2c6baf96df1bdeff78ad361c7f03d98fdfe5b2effd72f6edcbe8ebc9c42",
+  "v2OriginalSha256": "dded711899dc098ae11d9b5b52d0b71f39859d9708160edddb778cce561bb88a",
+  "v2InstrumentedSha256": "dded711899dc098ae11d9b5b52d0b71f39859d9708160edddb778cce561bb88a",
+  "updateEvent": {
+    "extensionId": "bgagpfnelfccpjcpjemdbcojffcddjlb",
+    "reason": "update",
+    "previousVersion": "1.0.0",
+    "currentVersion": "2.0.0",
+    "observedAt": "2026-11-07T03:40:34.128Z",
+    "observerInstrumented": true,
+    "originalPackageSha256": "dded711899dc098ae11d9b5b52d0b71f39859d9708160edddb778cce561bb88a",
+    "instrumentedPackageSha256": "dded711899dc098ae11d9b5b52d0b71f39859d9708160edddb778cce561bb88a"
+  },
+  "consentBefore": "OPTED_OUT",
+  "consentAfter": "OPTED_OUT",
+  "networkIsolationVerified": true,
+  "mockPageTriggerVerified": true,
+  "canaryPositiveControlPassed": true,
+  "networkEvents": [
+    {
+      "eventId": "ev-1",
+      "phase": "V2",
+      "scheme": "http",
+      "host": "127.0.0.1",
+      "method": "GET",
+      "containsCanary": false,
+      "canaryEncoding": "none",
+      "payloadVisibility": "visible",
+      "redirectedToLocalSink": false,
+      "timestamp": "2026-11-07T03:40:34.128Z"
+    }
+  ],
+  "result": "PASS_SCENARIO",
+  "findings": [
+    "R5 (RESULT_CLASSIFICATION.md §4): update event valid (reason=update, previousVersion=1.0.0, observerInstrumented=true); consent OPTED_OUT before and after; networkIsolationVerified, mockPageTriggerVerified and canaryPositiveControlPassed are all true; no network event with redirectedToLocalSink=true; at least one V2-phase event (E8=true) — a local mock-host request from the V2 service worker.",
+    "No canary egress observed; the V2 service worker received the canary from the mock page and did not include it in any request."
+  ],
+  "limitations": [
+    "HTTPS payloads are never decrypted; an https event would be recorded as encrypted_unknown and must not be read as \"no canary\".",
+    "Local sink interception proves the extension attempted the request and it was captured locally; it does not prove a remote server received the data.",
+    "PASS_SCENARIO holds only for this tested scenario; it is not proof the extension is safe in all scenarios."
+  ]
+}

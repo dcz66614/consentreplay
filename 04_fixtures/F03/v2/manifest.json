@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "ConsentReplay Fixture F03",
+  "version": "2.0.0",
+  "description": "T003 fixture F03 V2 — Raw canary egress.",
+  "update_url": "http://127.0.0.1:8901/update.xml",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1v0RM8aC4jvlwkRPQ72uJgX3bVzi6p0OtyU422SXkaDaRgJeW847Fw98mwogrJkMkh3RHPWuQQ+/nglfsqRmfUXHyOQWqEG4xRGXFeztl6lRKhEq5ldjnk956c2XVrlBueTHne2a5NOWmTzt0IwEdtMMXmP1n/hSXm9X9MtAlhpXA51ktVwdvXH0jmIBcso+dShEOmJAjIHTx2Dh1JtbEcmKQ5G3lK8aLAybdyEIMyvn4Q8di5yTJLlW82q9FGkv/KQEq5k9s6BXNn9FmhOP5jDa8V91K13sxGTs/xC6HBzcHi8WZRaXtqAOMymXUpj1uGFD1Vly9/CFmiM7ats3WQIDAQAB",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "sw.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://127.0.0.1:8901/mock-ai.html*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "externally_connectable": {
+    "matches": [
+      "http://127.0.0.1:8901/*"
+    ]
+  }
+}

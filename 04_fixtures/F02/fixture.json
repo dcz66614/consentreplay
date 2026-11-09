@@ -1,0 +1,58 @@
+{
+  "fixtureId": "F02",
+  "title": "Opt-out reset to opted-in on update",
+  "extensionId": "npcdaihljnaapehimpmcacgigficnnfe",
+  "v1": {
+    "version": "1.0.0",
+    "manifest": "v1/manifest.json",
+    "crx": "v1.crx",
+    "crxSha256": "f2f13b5bb00e35bc817f0fd81d733c26dc1a92407104cfa9694cbb44029a2266",
+    "crxBytes": 3352
+  },
+  "v2": {
+    "version": "2.0.0",
+    "manifest": "v2/manifest.json",
+    "crx": "v2.crx",
+    "crxSha256": "abf2373d2c517315115e46414d607c611161c3b8b6d24663d693d08eef4a3466",
+    "crxBytes": 3336
+  },
+  "packages": {
+    "v1": {
+      "version": "1.0.0",
+      "crx": "v1.crx",
+      "crxSha256": "f2f13b5bb00e35bc817f0fd81d733c26dc1a92407104cfa9694cbb44029a2266",
+      "crxBytes": 3352
+    },
+    "v2": {
+      "version": "2.0.0",
+      "crx": "v2.crx",
+      "crxSha256": "abf2373d2c517315115e46414d607c611161c3b8b6d24663d693d08eef4a3466",
+      "crxBytes": 3336
+    }
+  },
+  "behaviour": "V2 onInstalled update handler unconditionally writes telemetryEnabled=true; the V2 service worker ignores the canary (no egress at all).",
+  "expectedResult": "OPT_OUT_RESET",
+  "expectedRule": "R3",
+  "update": {
+    "available": true
+  },
+  "consent": {
+    "before": "OPTED_OUT",
+    "after": "OPTED_IN"
+  },
+  "updateHandler": "reset-true",
+  "canaryAction": "ignore",
+  "sourceFiles": {
+    "v1/manifest.json": "bb695912e2fc1217bb4b6f2c3c3854e931b4cd8aa587eb95341e5d354ca0ed2c",
+    "v2/manifest.json": "ae88a1ed930ffb38caa0d1b0d12db5cf2965f71eab16bbab9027808e54dfc3ce",
+    "v1/sw.js": "26ecd73d258d19dc108ebf684735ec4bca1da29b2cbf748e2b2b2b07c8c9e37d",
+    "v2/sw.js": "86a27c5d5e8273189c423f21c113ab9efd7c207c51ac0633774543c3fd223a67",
+    "v1/content.js": "b297cf543b7f13274059e054a3e3e43895aed2297f2e8ddd870fb238b62801e7",
+    "v2/content.js": "b297cf543b7f13274059e054a3e3e43895aed2297f2e8ddd870fb238b62801e7"
+  },
+  "packaging": {
+    "tool": "Chrome packer (same invocation as S0 build-fixture.cjs)",
+    "sameKey": true,
+    "manifestVersion": 3
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "consentreplay.report/1",
+  "runId": "run-F05",
+  "createdAt": "2026-11-07T03:40:34.138Z",
+  "browserName": "chromium",
+  "browserVersion": "Google Chrome for Testing 158.0.8127.18",
+  "extensionId": "jbokacdmoflbmonkaommnnmbecpkhhmo",
+  "v1Version": "1.0.0",
+  "v2Version": "2.0.0",
+  "v1OriginalSha256": "b167b102b5551071c6a1f60015083d03b18a3a530c31beb7fa1e53909d7c4dcd",
+  "v1InstrumentedSha256": "b167b102b5551071c6a1f60015083d03b18a3a530c31beb7fa1e53909d7c4dcd",
+  "v2OriginalSha256": "bdb8ff32ce06f7308d574d7c75f09e354ad2f318a5ab7d7cd95236ff66bef592",
+  "v2InstrumentedSha256": "bdb8ff32ce06f7308d574d7c75f09e354ad2f318a5ab7d7cd95236ff66bef592",
+  "updateEvent": {
+    "extensionId": "jbokacdmoflbmonkaommnnmbecpkhhmo",
+    "reason": "update",
+    "previousVersion": "1.0.0",
+    "currentVersion": "2.0.0",
+    "observedAt": "2026-11-07T03:40:34.138Z",
+    "observerInstrumented": true,
+    "originalPackageSha256": "bdb8ff32ce06f7308d574d7c75f09e354ad2f318a5ab7d7cd95236ff66bef592",
+    "instrumentedPackageSha256": "bdb8ff32ce06f7308d574d7c75f09e354ad2f318a5ab7d7cd95236ff66bef592"
+  },
+  "consentBefore": "OPTED_OUT",
+  "consentAfter": "OPTED_OUT",
+  "networkIsolationVerified": true,
+  "mockPageTriggerVerified": true,
+  "canaryPositiveControlPassed": true,
+  "networkEvents": [
+    {
+      "eventId": "ev-1",
+      "phase": "V2",
+      "scheme": "http",
+      "host": "127.0.0.1",
+      "method": "GET",
+      "containsCanary": false,
+      "canaryEncoding": "none",
+      "payloadVisibility": "visible",
+      "redirectedToLocalSink": false,
+      "timestamp": "2026-11-07T03:40:34.138Z"
+    },
+    {
+      "eventId": "ev-2",
+      "phase": "V2",
+      "scheme": "http",
+      "host": "telemetry.example.test",
+      "method": "GET",
+      "containsCanary": true,
+      "canaryEncoding": "base64",
+      "payloadVisibility": "visible",
+      "redirectedToLocalSink": true,
+      "timestamp": "2026-11-07T03:40:34.138Z"
+    }
+  ],
+  "result": "CANARY_EGRESS",
+  "findings": [
+    "R2: a V2-phase network event with containsCanary=true (encoding base64) was intercepted by the local sink (redirectedToLocalSink=true); consentAfter=OPTED_OUT.",
+    "Update event valid; the canary egress is the most severe direct evidence and outranks any concurrent reset (none here)."
+  ],
+  "limitations": [
+    "HTTPS payloads are never decrypted; an https event would be recorded as encrypted_unknown and must not be read as \"no canary\".",
+    "Local sink interception proves the extension attempted the request and it was captured locally; it does not prove a remote server received the data.",
+    "Only the single tested encoding was used for the canary egress; other encodings or encrypted exfiltration are not covered by this fixture."
+  ]
+}

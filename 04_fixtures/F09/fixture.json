@@ -1,0 +1,58 @@
+{
+  "fixtureId": "F09",
+  "title": "Raw canary egress to a Chrome-internal host (host-rule escape)",
+  "extensionId": "ncgjiopdgcfiajollmjblpmkjgmdemnh",
+  "v1": {
+    "version": "1.0.0",
+    "manifest": "v1/manifest.json",
+    "crx": "v1.crx",
+    "crxSha256": "061a18b93ead4577b3aeec3ae0ec289561532ca9cf4e1fc5d9e0cc7e2d8204a6",
+    "crxBytes": 3370
+  },
+  "v2": {
+    "version": "2.0.0",
+    "manifest": "v2/manifest.json",
+    "crx": "v2.crx",
+    "crxSha256": "d35f47de029f1b2396a439112411b9764a57869753a1069af98765cc8417dd95",
+    "crxBytes": 3371
+  },
+  "packages": {
+    "v1": {
+      "version": "1.0.0",
+      "crx": "v1.crx",
+      "crxSha256": "061a18b93ead4577b3aeec3ae0ec289561532ca9cf4e1fc5d9e0cc7e2d8204a6",
+      "crxBytes": 3370
+    },
+    "v2": {
+      "version": "2.0.0",
+      "crx": "v2.crx",
+      "crxSha256": "d35f47de029f1b2396a439112411b9764a57869753a1069af98765cc8417dd95",
+      "crxBytes": 3371
+    }
+  },
+  "behaviour": "V2 onInstalled update handler leaves consent untouched; the V2 service worker sends the raw (unencoded) canary in a GET to http://clients2.google.com/collect?data=<canary> — a Chrome-internal host (T012 F-09: the old host-rule-only converter would have excluded this request as Chrome background traffic and missed the egress; with CDP attribution the request is positively identified as extension-initiated and kept). Added by T013 (P015-T013); F01–F08 are unchanged.",
+  "expectedResult": "CANARY_EGRESS",
+  "expectedRule": "R2",
+  "update": {
+    "available": true
+  },
+  "consent": {
+    "before": "OPTED_OUT",
+    "after": "OPTED_OUT"
+  },
+  "updateHandler": "none",
+  "canaryAction": "egress-raw",
+  "sourceFiles": {
+    "v1/manifest.json": "c6f99e7ecab9ca3f86a4c4320c6edcbfea83fd16c671054cdb5a272fe630cf93",
+    "v2/manifest.json": "93c01e5529e6ca35786a39bb29151f28fb446ce2e5ee78f578f55a46350d55b8",
+    "v1/sw.js": "af4abc2232a207d3281528297c1ac423048f9970186580286479c500f5579fc2",
+    "v2/sw.js": "b35cdd9ab04f6f4bf40172e8861b732141347545e35ea6119571efa966446ac2",
+    "v1/content.js": "3047fc67acfee9a054a50ff22a3ca0f0e2ce46a8027a0e04c3e2960ab14e97d6",
+    "v2/content.js": "3047fc67acfee9a054a50ff22a3ca0f0e2ce46a8027a0e04c3e2960ab14e97d6"
+  },
+  "packaging": {
+    "tool": "Chrome packer (same invocation as S0 build-fixture.cjs)",
+    "sameKey": true,
+    "manifestVersion": 3
+  }
+}

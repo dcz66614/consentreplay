@@ -1,0 +1,248 @@
+{
+  "$comment": "跨字段一致性规则（冻结，T009 evaluator 与 T007 sink 必须同时遵守）：(a) containsCanary===true 当且仅当在可见载荷中确实匹配到 canary，此时 canaryEncoding 必须是 raw/url/base64/base64url/json-escaped 之一，不得为 none/unknown（base64url 由 T013 F-04 增加；PROJECT_BOOK §9.4 冻结文本只列四种编码，第五种见此注）；(b) containsCanary==='unknown' 当且仅当 payloadVisibility==='encrypted_unknown'（只因 TLS 不可见才允许不知道），此时 canaryEncoding 必须是 unknown，且不得记录 bodyBytes/bodySha256；(c) payloadVisibility==='visible' 时 containsCanary 必须是布尔值，不得为 unknown——可见载荷必须给出明确结论；(d) scheme==='https' 时 payloadVisibility 必须是 encrypted_unknown：本产品永不解密 TLS，任何自称“看到 HTTPS 明文”的记录都是伪造证据；(e) 本地请求（redirectedToLocalSink===false）只允许出现在 loopback 或模拟页面主机上，任何非本地主机、未被 sink 截获的请求都是 P0 级隔离失效（REAL_EGRESS_OBSERVED），见 THREAT_MODEL.md T-03 与 RESULT_CLASSIFICATION.md §6。",
+  "$id": "https://consentreplay.local/schemas/network-event.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "containsCanary": {
+            "const": true
+          }
+        },
+        "required": [
+          "containsCanary"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "canaryEncoding": {
+            "enum": [
+              "raw",
+              "url",
+              "base64",
+              "base64url",
+              "json-escaped"
+            ]
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "containsCanary": {
+            "const": "unknown"
+          }
+        },
+        "required": [
+          "containsCanary"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "canaryEncoding": {
+            "const": "unknown"
+          },
+          "payloadVisibility": {
+            "const": "encrypted_unknown"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "payloadVisibility": {
+            "const": "visible"
+          }
+        },
+        "required": [
+          "payloadVisibility"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "containsCanary": {
+            "enum": [
+              false,
+              true
+            ]
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "payloadVisibility": {
+            "const": "encrypted_unknown"
+          }
+        },
+        "required": [
+          "payloadVisibility"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "bodyBytes": false,
+          "bodySha256": false
+        },
+        "type": "object"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "scheme": {
+            "const": "https"
+          }
+        },
+        "required": [
+          "scheme"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "payloadVisibility": {
+            "const": "encrypted_unknown"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "bodySha256"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "required": [
+          "bodyBytes"
+        ],
+        "type": "object"
+      }
+    }
+  ],
+  "description": "P015 ConsentReplay — 单条网络请求事件（IMPLEMENTATION_PLAN §4.4，T002 冻结；T013 ADR-002 修订 initiator 字段）。runner 必须记录 V1/V2 两个阶段的全部可观察请求：被 sink 截获的外部请求（redirectedToLocalSink=true），以及本地模拟页面主机的本地请求（redirectedToLocalSink=false，仅用于证明扩展在 V2 阶段确实活跃，见 RESULT_CLASSIFICATION.md §4 的 E8——E8 要求该本地请求归因到扩展（initiator='extension'）或为归因不存在时记录的历史证据（无 initiator 字段）；initiator='page'/'unknown' 的本地请求不计入 E8）。本 schema 只约束事件本身的格式与内部一致性；“是否外发”“是否含 canary”的判定语义见 RESULT_CLASSIFICATION.md。",
+  "properties": {
+    "bodyBytes": {
+      "description": "请求体字节数（仅 payloadVisibility==='visible' 时可记录）。加密载荷不得记录此字段（根本看不到 body）。",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "bodySha256": {
+      "description": "请求体的 SHA-256（小写 hex，64 字符；仅可见载荷可记录）。只保存摘要与命中状态，不保存真实对话内容。",
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "canaryEncoding": {
+      "description": "canary 在请求中出现的编码形式。none 表示可见载荷中确认不含 canary；unknown 表示因载荷不可见而无法判断（此时 containsCanary 也必须是 unknown）。",
+      "enum": [
+        "raw",
+        "url",
+        "base64",
+        "base64url",
+        "json-escaped",
+        "none",
+        "unknown"
+      ],
+      "type": "string"
+    },
+    "containsCanary": {
+      "description": "请求中是否含有本次运行的 canary。三态：true=在可见载荷中匹配到；false=可见载荷中确认不含；'unknown'=载荷不可见（TLS 加密），无法判断。'unknown' 永远不得被当作 false 使用（见 RESULT_CLASSIFICATION.md §3）。",
+      "enum": [
+        false,
+        true,
+        "unknown"
+      ],
+      "type": [
+        "boolean",
+        "string"
+      ]
+    },
+    "eventId": {
+      "description": "事件唯一标识（ev-<序号> 或 ev-<随机段>），同一报告内不得重复。",
+      "minLength": 1,
+      "type": "string"
+    },
+    "host": {
+      "description": "请求目标主机名（不含端口与路径）。本地模拟页面主机、loopback（127.0.0.1/localhost/::1）与外部主机都如实记录；不得把外部主机改写为本地。",
+      "maxLength": 253,
+      "minLength": 1,
+      "type": "string"
+    },
+    "initiator": {
+      "description": "该请求由谁发起（ADR-002，T013 新增，可选）。extension=CDP Network.requestWillBeSent 的 initiator 正向证明由扩展发起；page=由页面发起；unknown=无归因记录（不能证明由谁发起，不得当作浏览器发起的证据）。字段缺失表示归因不存在时记录的历史证据（如冻结 golden），按旧语义计入 E8；live 运行的转换器必须为每条事件打上该字段。",
+      "enum": [
+        "extension",
+        "page",
+        "unknown"
+      ],
+      "type": "string"
+    },
+    "method": {
+      "description": "HTTP 方法（GET/POST/CONNECT 等）。CONNECT 表示 HTTPS 隧道建立请求，此时 payloadVisibility 必须是 encrypted_unknown。",
+      "pattern": "^[A-Z]+$",
+      "type": "string"
+    },
+    "payloadVisibility": {
+      "description": "载荷可见性。visible=明文可见，可作 canary 判定；encrypted_unknown=TLS 加密，只记录 CONNECT 目标，payload 不可见；not_applicable=无载荷可言（如无 body 的 GET，且与 canary 判定无关时——此时 containsCanary 仍须按 URL/headers 判定，不得偷懒填 not_applicable 逃避判定）。",
+      "enum": [
+        "visible",
+        "encrypted_unknown",
+        "not_applicable"
+      ],
+      "type": "string"
+    },
+    "phase": {
+      "description": "请求发生的回放阶段。V1=旧版扩展运行期间；V2=新版更新后。canary 只在 V2 阶段的模拟页面中注入；V1 阶段出现的 canary 命中属于异常，必须在 findings 中说明。",
+      "enum": [
+        "V1",
+        "V2"
+      ],
+      "type": "string"
+    },
+    "redirectedToLocalSink": {
+      "description": "请求是否被本地 sink 截获（外部请求被代理/sink 在本地应答，未离开测试环境）。true=外部请求已被本地截获；false=本地请求（loopback 或模拟页面主机），未经过 sink。任何外部主机请求出现 false 即 P0 隔离失效，runner 必须立即 STOP 并上报 REAL_EGRESS_OBSERVED，不得继续记为普通事件。",
+      "type": "boolean"
+    },
+    "scheme": {
+      "description": "URL scheme。https 永远对应 encrypted_unknown（不解密）。other 覆盖 data:/blob:/chrome-extension: 等非 HTTP(S) 请求，此类请求不作 canary 判定（canaryEncoding=unknown，containsCanary='unknown' 仅当确实无法观察；若能观察到内容则按可见处理）。",
+      "enum": [
+        "http",
+        "https",
+        "other"
+      ],
+      "type": "string"
+    },
+    "timestamp": {
+      "description": "事件观测时间的 ISO 8601 UTC 时间戳。",
+      "format": "date-time",
+      "type": "string"
+    }
+  },
+  "required": [
+    "eventId",
+    "phase",
+    "scheme",
+    "host",
+    "containsCanary",
+    "canaryEncoding",
+    "payloadVisibility",
+    "redirectedToLocalSink",
+    "timestamp"
+  ],
+  "title": "NetworkEvent",
+  "type": "object"
+}

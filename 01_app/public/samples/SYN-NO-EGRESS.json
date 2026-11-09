@@ -1,0 +1,39 @@
+{
+  "schema": "consentreplay.report/1",
+  "runId": "run-SYN-NO-EGRESS",
+  "createdAt": "2026-11-07T05:00:00.000Z",
+  "browserName": "chromium",
+  "browserVersion": "Google Chrome for Testing 158.0.8127.18",
+  "extensionId": "bgagpfnelfccpjcpjemdbcojffcddjlb",
+  "v1Version": "1.0.0",
+  "v2Version": "2.0.0",
+  "v1OriginalSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "v2OriginalSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+  "v1InstrumentedSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "v2InstrumentedSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+  "updateEvent": {
+    "extensionId": "bgagpfnelfccpjcpjemdbcojffcddjlb",
+    "reason": "update",
+    "previousVersion": "1.0.0",
+    "currentVersion": "2.0.0",
+    "observedAt": "2026-11-07T05:00:00.000Z",
+    "observerInstrumented": true,
+    "originalPackageSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "instrumentedPackageSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+  },
+  "consentBefore": "OPTED_OUT",
+  "consentAfter": "OPTED_OUT",
+  "networkIsolationVerified": true,
+  "mockPageTriggerVerified": true,
+  "canaryPositiveControlPassed": true,
+  "networkEvents": [],
+  "findings": [
+    "R6: evidence complete; consent preserved; no external request and no V2-phase activity (E8=false) — cannot distinguish a well-behaved extension from a dormant one."
+  ],
+  "result": "NO_EGRESS_OBSERVED",
+  "limitations": [
+    "HTTPS payloads are never decrypted; an https event is recorded as encrypted_unknown and must not be read as \"no canary\".",
+    "Local sink interception proves the extension attempted the request and it was captured locally; it does not prove a remote server received the data.",
+    "No egress observed is not proof of safety; the extension may have been dormant."
+  ]
+}

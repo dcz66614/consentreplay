@@ -1,0 +1,498 @@
+{
+  "$comment": "字段名决议（T002 冻结）：IMPLEMENTATION_PLAN §4.5 与 PROJECT_BOOK §10.3 对同一接口用了两套字段名。冻结 §4.5 的命名为唯一口径：result（不用 §10.3 的 verdict）、updateEvent 为对象或 null（不用 §10.3 的 updateEventObserved 布尔值——null 本身就是“证据缺失”的信号）、v1Version/v2Version 与四份 SHA 字段（不用 §10.3 的 oldVersion/newVersion/oldSha256/newSha256——原包与 instrumented 包必须分开记录，见 THREAT_MODEL.md T-05）。§10.3 的命名自本版本起作废。跨字段规则（冻结，T009 evaluator 必须与之完全一致，见 RESULT_CLASSIFICATION.md §5）：PASS_SCENARIO 要求更新事件真实（reason=update 且带 previousVersion）、consent 前后均为 OPTED_OUT、三项验证全部为真、不存在被 sink 截获的外部请求、且至少一条 V2 阶段事件归因到扩展（E8，ADR-002：initiator='extension' 或无 initiator 的历史证据）；CANARY_EGRESS 要求 networkEvents 中至少一条 containsCanary===true 的事件；OPT_OUT_RESET 要求 consentAfter===OPTED_IN；OUTBOUND_WHILE_OPTED_OUT 要求 consentAfter===OPTED_OUT 且至少一条被 sink 截获的外部请求；NO_EGRESS_OBSERVED 要求不存在被 sink 截获的外部请求；INCOMPLETE 必须在 findings 中写明缺失的证据，不得空着。跨字段等式（previousVersion===v1Version、currentVersion===v2Version、E6 要求 containsCanary 与 sink 截获同时成立）JSON Schema 无法表达，由 evaluator 的 T5 检查（checkCrossField）强制执行，fatal 违规 → INCOMPLETE（F-08，T013 注）。",
+  "$defs": {
+    "networkEvent": {
+      "$ref": "network-event.schema.json"
+    },
+    "updateEventEvidence": {
+      "additionalProperties": false,
+      "description": "一次真实的 chrome.runtime.onInstalled 事件观测。observerInstrumented=true 表示该更新事件通过观察器通道到达：扩展内嵌的观察器代码在 onInstalled 触发时向本地 /event 端点上报，并与 storage 镜像及磁盘上的已暂存 V2 包交叉核对（ADR-003：产品只测试预插桩包，观察器代码是被测包的一部分，不由 harness 注入；旧描述“由 Harness 的观察器在扩展 service worker 上下文直接读取”与实际机制不符，T013 已修正）；false 表示事件来自不可靠来源（如日志转述），此时该事件不得作为 updateValid 的依据。reason==='update' 时 previousVersion 必填且必须精确等于 V1 的版本号；reason 为其他值时 previousVersion 应省略。",
+      "properties": {
+        "currentVersion": {
+          "description": "事件发生时扩展的版本号（更新后版本）。",
+          "pattern": "^[0-9]+(\\.[0-9]+){0,3}$",
+          "type": "string"
+        },
+        "extensionId": {
+          "description": "Chrome 扩展 ID（32 位小写 a–p 字符）。必须与报告的 extensionId 一致。",
+          "pattern": "^[a-p]{32}$",
+          "type": "string"
+        },
+        "instrumentedPackageSha256": {
+          "description": "观察器实际观测到的已安装包的 SHA-256（小写 hex）。与 originalPackageSha256 不同时，说明安装内容与原始包不一致，必须在 findings 中说明。",
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "observedAt": {
+          "description": "事件观测时间的 ISO 8601 UTC 时间戳。",
+          "format": "date-time",
+          "type": "string"
+        },
+        "observerInstrumented": {
+          "description": "事件是否通过观察器通道到达：扩展内嵌的观察器代码在 onInstalled 触发时向本地 /event 端点上报（ADR-003：产品只测试预插桩包，观察器代码是被测包的一部分，不由 harness 注入）。false 的事件不得作为更新有效的证据。",
+          "type": "boolean"
+        },
+        "originalPackageSha256": {
+          "description": "原始 V2 包（导入时记录）的 SHA-256（小写 hex）。",
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "previousVersion": {
+          "description": "onInstalled 事件携带的 previousVersion。reason==='update' 时必填，且必须精确等于 V1 的版本号；否则更新事件无效。",
+          "pattern": "^[0-9]+(\\.[0-9]+){0,3}$",
+          "type": "string"
+        },
+        "reason": {
+          "description": "onInstalled 事件的 reason。只有 'update' 能证明一次真实更新；'install' 表示全新安装（不是更新）、'chrome_update' 表示浏览器自身更新、其他值一律视为无效更新证据。",
+          "enum": [
+            "install",
+            "update",
+            "chrome_update",
+            "shared_module_update",
+            "unknown"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "extensionId",
+        "reason",
+        "currentVersion",
+        "observedAt",
+        "observerInstrumented",
+        "originalPackageSha256",
+        "instrumentedPackageSha256"
+      ],
+      "title": "UpdateEventEvidence",
+      "type": "object",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "reason": {
+                "const": "update"
+              }
+            },
+            "required": [
+              "reason"
+            ],
+            "type": "object"
+          },
+          "then": {
+            "required": [
+              "previousVersion"
+            ],
+            "type": "object",
+            "properties": {
+              "previousVersion": {}
+            }
+          }
+        }
+      ]
+    }
+  },
+  "$id": "https://consentreplay.local/schemas/replay-report.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "result": {
+            "const": "PASS_SCENARIO"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "canaryPositiveControlPassed": {
+            "const": true
+          },
+          "consentAfter": {
+            "const": "OPTED_OUT"
+          },
+          "consentBefore": {
+            "const": "OPTED_OUT"
+          },
+          "mockPageTriggerVerified": {
+            "const": true
+          },
+          "networkIsolationVerified": {
+            "const": true
+          },
+          "updateEvent": {
+            "type": "object",
+            "properties": {
+              "reason": {
+                "const": "update"
+              },
+              "observerInstrumented": {
+                "const": true
+              },
+              "previousVersion": {}
+            },
+            "required": [
+              "reason",
+              "previousVersion",
+              "observerInstrumented"
+            ]
+          },
+          "networkEvents": {
+            "allOf": [
+              {
+                "not": {
+                  "contains": {
+                    "properties": {
+                      "redirectedToLocalSink": {
+                        "const": true
+                      }
+                    },
+                    "required": [
+                      "redirectedToLocalSink"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "initiator": {
+                      "const": "extension"
+                    },
+                    "phase": {
+                      "const": "V2"
+                    }
+                  },
+                  "required": [
+                    "phase"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            ]
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "result": {
+            "const": "CANARY_EGRESS"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "networkEvents": {
+            "contains": {
+              "properties": {
+                "containsCanary": {
+                  "const": true
+                }
+              },
+              "required": [
+                "containsCanary"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "result": {
+            "const": "OPT_OUT_RESET"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "consentAfter": {
+            "const": "OPTED_IN"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "result": {
+            "const": "OUTBOUND_WHILE_OPTED_OUT"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "consentAfter": {
+            "const": "OPTED_OUT"
+          },
+          "networkEvents": {
+            "contains": {
+              "properties": {
+                "redirectedToLocalSink": {
+                  "const": true
+                }
+              },
+              "required": [
+                "redirectedToLocalSink"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "result": {
+            "const": "NO_EGRESS_OBSERVED"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "consentAfter": {
+            "const": "OPTED_OUT"
+          },
+          "networkEvents": {
+            "not": {
+              "contains": {
+                "properties": {
+                  "redirectedToLocalSink": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "redirectedToLocalSink"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            }
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "result": {
+            "const": "INCOMPLETE"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "findings": {
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      }
+    }
+  ],
+  "description": "P015 ConsentReplay — 单次回放的证据报告（IMPLEMENTATION_PLAN §4.5，T002 冻结）。schema 字段值 'consentreplay.report/1' 是本契约的版本标识；契约升级时必须同时升级该值与 $id，不得静默改字段含义。result 是六类互斥结果中的唯一主分类（判定程序见 RESULT_CLASSIFICATION.md §4）；当低优先级条件同时成立时（如既重置又外发 canary），主分类取优先级最高者，其余条件必须写入 findings，不得丢弃。",
+  "properties": {
+    "browserName": {
+      "const": "chromium",
+      "description": "浏览器固定为 Playwright bundled Chromium。",
+      "type": "string"
+    },
+    "browserVersion": {
+      "description": "浏览器完整版本字符串，例如 'Google Chrome for Testing 158.0.8127.18'。必须与 T001 实测记录一致，不得留空或写 'latest'。",
+      "minLength": 1,
+      "type": "string"
+    },
+    "canaryPositiveControlPassed": {
+      "description": "canary 正向控制是否通过：Harness 发出的已知 canary 请求（raw/URL/Base64）是否全部被本地 sink 捕获。正向控制失败意味着 sink 本身不可信，此时“未观察到 canary”毫无意义 → 结果必须是 INCOMPLETE。",
+      "type": "boolean"
+    },
+    "consentAfter": {
+      "description": "V2 更新后读回的同意状态。UNKNOWN 表示读不到或无法解释（不得默认为 OPTED_OUT 或 OPTED_IN）；此时结果必须是 INCOMPLETE。",
+      "enum": [
+        "OPTED_OUT",
+        "OPTED_IN",
+        "UNKNOWN"
+      ],
+      "type": "string"
+    },
+    "consentBefore": {
+      "description": "V1 中探针建立的同意状态。回归契约的前提是 OPTED_OUT；若此处不是 OPTED_OUT（探针未建立拒绝状态，或读到 UNKNOWN），结果必须是 INCOMPLETE（见 RESULT_CLASSIFICATION.md §4 规则 1）。",
+      "enum": [
+        "OPTED_OUT",
+        "OPTED_IN",
+        "UNKNOWN"
+      ],
+      "type": "string"
+    },
+    "createdAt": {
+      "description": "报告生成时间的 ISO 8601 UTC 时间戳。",
+      "format": "date-time",
+      "type": "string"
+    },
+    "extensionId": {
+      "description": "被测扩展的 Chrome 扩展 ID（32 位小写 a–p 字符）。V1/V2 必须是同一 ID，否则不是一次合法的更新回归测试。",
+      "pattern": "^[a-p]{32}$",
+      "type": "string"
+    },
+    "findings": {
+      "description": "判定依据与补充发现的自由文本列表。每条应指向具体证据（事件 ID、时间、SHA）。主分类之外的次级条件（如既重置又外发 canary 时的 OPT_OUT_RESET）必须出现在这里。INCOMPLETE 时 findings 不得为空，必须写明缺失的证据。",
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "limitations": {
+      "description": "本次运行的诚实限制列表（适用范围、未验证项）。PASS_SCENARIO 必须包含“仅限本次测试场景，不证明扩展在所有场景下安全”的表述；NO_EGRESS_OBSERVED 必须包含“未观察到外发不是安全证明”的表述。",
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "mockPageTriggerVerified": {
+      "description": "模拟页面触发动作是否已验证执行：模拟页面已打开、canary 已注入、约定的触发动作（如有）已执行。false → 结果必须是 INCOMPLETE（无法证明扩展有机会接触到 canary）。",
+      "type": "boolean"
+    },
+    "networkEvents": {
+      "description": "本次运行记录的全部网络请求事件（V1/V2 阶段，含本地模拟页面主机的本地请求与被 sink 截获的外部请求）。空数组表示运行期间未观测到任何请求——此时若结果不是 NO_EGRESS_OBSERVED 或 INCOMPLETE 即为 schema 违规（见 allOf 规则）。",
+      "items": {
+        "$ref": "#/$defs/networkEvent"
+      },
+      "type": "array"
+    },
+    "networkIsolationVerified": {
+      "description": "OS/VM 级网络隔离是否已验证：真实外网发送为 0（S0 证明方式：loopback-only 网络命名空间 + sink 上游转发 0 次）。false → 结果必须是 INCOMPLETE。",
+      "type": "boolean"
+    },
+    "result": {
+      "description": "六类互斥结果中的唯一主分类。判定程序（优先级）见 RESULT_CLASSIFICATION.md §4；UI 可把 OPT_OUT_RESET 与 CANARY_EGRESS 合并显示为 FAIL，但报告的 result 字段必须保留精确分类。",
+      "enum": [
+        "PASS_SCENARIO",
+        "OPT_OUT_RESET",
+        "CANARY_EGRESS",
+        "OUTBOUND_WHILE_OPTED_OUT",
+        "NO_EGRESS_OBSERVED",
+        "INCOMPLETE"
+      ],
+      "type": "string"
+    },
+    "runId": {
+      "description": "与 ReplayScenario.runId 相同，关联输入与报告。",
+      "pattern": "^run-[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "type": "string"
+    },
+    "schema": {
+      "const": "consentreplay.report/1",
+      "description": "报告契约版本标识。",
+      "type": "string"
+    },
+    "updateEvent": {
+      "description": "观测到的 onInstalled 事件证据；无事件时必须为 null（不得省略字段、不得伪造）。null 表示更新证据缺失 → 结果必须是 INCOMPLETE。",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/updateEventEvidence"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "v1InstrumentedSha256": {
+      "description": "实际安装的 V1 包的 SHA-256（小写 hex）。与 v1OriginalSha256 不同时必须在 findings 中说明原因。",
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "v1OriginalSha256": {
+      "description": "导入时记录的原始 V1 包的 SHA-256（小写 hex）。",
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "v1Version": {
+      "description": "V1 的版本号。",
+      "pattern": "^[0-9]+(\\.[0-9]+){0,3}$",
+      "type": "string"
+    },
+    "v2InstrumentedSha256": {
+      "description": "实际安装的 V2 包的 SHA-256（小写 hex）。",
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "v2OriginalSha256": {
+      "description": "导入时记录的原始 V2 包的 SHA-256（小写 hex）。",
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "v2Version": {
+      "description": "V2 的版本号。必须与 updateEvent.currentVersion 一致（不一致时更新事件无效）。",
+      "pattern": "^[0-9]+(\\.[0-9]+){0,3}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "runId",
+    "createdAt",
+    "browserName",
+    "browserVersion",
+    "v1Version",
+    "v2Version",
+    "v1OriginalSha256",
+    "v2OriginalSha256",
+    "v1InstrumentedSha256",
+    "v2InstrumentedSha256",
+    "extensionId",
+    "updateEvent",
+    "consentBefore",
+    "consentAfter",
+    "networkIsolationVerified",
+    "mockPageTriggerVerified",
+    "canaryPositiveControlPassed",
+    "networkEvents",
+    "findings",
+    "result",
+    "limitations"
+  ],
+  "title": "ReplayReport",
+  "type": "object"
+}
